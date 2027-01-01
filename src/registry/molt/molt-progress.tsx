@@ -1,6 +1,7 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
 import { type MoltSkin, useMoltSkin } from './theme';
+import { NaiwaBodyButtonFrame } from './naiwa-frames';
 
 export interface MoltProgressProps {
   skin?: MoltSkin;
@@ -75,33 +76,41 @@ export function MoltProgress({
     );
   }
 
-  // Authentic Naiwa Soft Pudding Progress Track (NO harsh black outline)
+  // 100% 3D Body-Built Naiwa Progress: Headless 3D torso anchor -> growing 3D ui-chin-roll clay body -> crawling 3D Naiwa!
   return (
-    <div className={cn('w-full pt-4', className)}>
-      <div className="flex items-center justify-between text-xs font-bold text-[#4A3510] mb-2">
-        <span style={{ fontFamily: "'Fredoka', 'PingFang SC', system-ui, sans-serif" }}>
-          {label || '奶肚蓄力爬行中...'}
-        </span>
-        <span className="px-2.5 py-0.5 rounded-full bg-[#FFF0B8] text-[#6E4B0E] border border-[#F3D27A]">
+    <div className={cn('w-full pt-2 select-none', className)}>
+      <div className="flex items-center justify-between text-xs font-black text-[#3D290C] mb-2">
+        <span>{label || '3D 肉身拉长蓄力爬行中...'}</span>
+        <NaiwaBodyButtonFrame variant="secondary" size="xs">
           {clamped}%
-        </span>
+        </NaiwaBodyButtonFrame>
       </div>
-      <div className="relative h-5 w-full rounded-full bg-[#F9EED2] border border-[#EAD29E] shadow-[inset_0_2px_4px_rgba(170,120,30,0.14)] overflow-visible">
+      <div className="relative h-12 w-full flex items-center">
+        {/* Track bed */}
+        <div className="w-full h-3.5 rounded-full bg-[#E5D7BC] shadow-inner" />
+        {/* Left 3D Headless Torso Anchor */}
+        <img
+          src="/assets/ui-centipede-seg.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 object-contain z-20 drop-shadow-sm"
+        />
+        {/* 3D Clay Roll Body Bar */}
         <div
-          style={{ width: `${clamped}%` }}
-          className="relative h-full rounded-full bg-gradient-to-r from-[#FFE066] via-[#FFC629] to-[#FFA000] shadow-[0_2px_10px_rgba(255,179,0,0.38)] transition-all duration-300"
-        >
-          <span className="pointer-events-none absolute inset-x-2 top-[2px] h-[4px] rounded-full bg-white/60" />
-        </div>
+          style={{
+            width: `max(24px, ${clamped}%)`,
+            backgroundImage: 'url(/assets/ui-chin-roll.png)',
+            backgroundSize: '100% 100%',
+          }}
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-6 transition-all duration-300 z-10 drop-shadow-[0_4px_8px_rgba(125,80,12,0.25)]"
+        />
+        {/* Leading 3D Crawling Naiwa */}
         {showMascot && (
           <img
-            src="/assets/naiwa-crawl.png?v=2"
+            src="/assets/naiwa-crawl.png"
             alt="Crawling Naiwa"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
-            style={{ left: `calc(${Math.min(92, Math.max(4, clamped))}% - 22px)` }}
-            className="pointer-events-none select-none absolute -top-7 w-12 h-12 object-contain drop-shadow-[0_4px_6px_rgba(140,95,20,0.28)] transition-all duration-300 z-20"
+            style={{ left: `calc(${Math.min(92, Math.max(8, clamped))}% - 20px)` }}
+            className="pointer-events-none absolute top-1/2 -translate-y-1/2 w-14 h-10 object-contain drop-shadow-[0_5px_8px_rgba(115,76,18,0.3)] transition-all duration-300 z-30"
           />
         )}
       </div>

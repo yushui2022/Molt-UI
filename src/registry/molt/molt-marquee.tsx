@@ -1,6 +1,7 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
 import { type MoltSkin, useMoltSkin } from './theme';
+import { NaiwaBodyButtonFrame } from './naiwa-frames';
 
 export interface MoltMarqueeProps {
   skin?: MoltSkin;
@@ -49,22 +50,26 @@ export function MoltMarquee({
     );
   }
 
+  // 100% 3D Body-Built Crawling Naiwa Caravan Marquee!
   return (
     <div
       className={cn(
-        'w-full overflow-hidden py-2.5 bg-gradient-to-r from-[#FFF2BF] via-[#FFE794] to-[#FFF2BF] border-y border-[#F0CE73] select-none',
+        'w-full overflow-hidden py-2 bg-[#EDE3CE] border-y-2 border-[#D4BE90] select-none',
         className
       )}
     >
-      <div className="flex w-max animate-molt-marquee whitespace-nowrap">
+      <div className="flex w-max items-center animate-molt-marquee whitespace-nowrap">
         {doubled.map((item, idx) => (
-          <span
-            key={idx}
-            style={{ fontFamily: "'Fredoka', 'PingFang SC', system-ui, sans-serif" }}
-            className="mx-5 text-sm font-bold text-[#5C4012] inline-flex items-center gap-3"
-          >
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-gradient-to-b from-[#7CD4A6] to-[#3E9E6F]" />
-            {item}
+          <span key={idx} className="mx-3 inline-flex items-center gap-3">
+            <img
+              src="/assets/naiwa-crawl.png"
+              alt=""
+              aria-hidden="true"
+              className="h-7 w-auto object-contain shrink-0 drop-shadow-sm"
+            />
+            <NaiwaBodyButtonFrame variant={idx % 2 === 0 ? 'primary' : 'secondary'} size="xs">
+              {item}
+            </NaiwaBodyButtonFrame>
           </span>
         ))}
       </div>
