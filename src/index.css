@@ -29,11 +29,11 @@
   background-size: 100% 100%, 100% 100%, 100% 4px;
 }
 
-/* Authentic Naiwa warm milky custard & soft sage ambient backdrop (NO harsh comic dots/lines) */
+/* Authentic Pure Naiwa raw matte clay & warm parchment studio backdrop (ZERO Nailong-UI glossy mint/candy glow!) */
 .naiwa-ambient {
-  background-color: #FFFBF0;
+  background-color: #F6F0E2;
   background-image:
-    radial-gradient(at 12% 15%, rgba(255, 206, 68, 0.24) 0px, transparent 48%),
-    radial-gradient(at 88% 12%, rgba(132, 204, 158, 0.20) 0px, transparent 45%),
-    radial-gradient(at 50% 85%, rgba(255, 184, 28, 0.16) 0px, transparent 55%);
+    radial-gradient(at 15% 12%, rgba(232, 172, 48, 0.16) 0px, transparent 50%),
+    radial-gradient(at 85% 18%, rgba(140, 102, 56, 0.10) 0px, transparent 48%),
+    radial-gradient(at 50% 88%, rgba(218, 154, 34, 0.12) 0px, transparent 55%);
 }

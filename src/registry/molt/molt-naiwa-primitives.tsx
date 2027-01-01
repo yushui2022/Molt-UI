@@ -3,6 +3,7 @@ import { Check, ChevronRight, Search, Sparkles, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { type MoltSkin, useMoltSkin } from './theme';
 import { playMoltSfx } from './sfx';
+import { NaiwaBodyButtonFrame } from './naiwa-frames';
 
 /* ============================================================================
  * Shared 3D Soft-Clay Naiwa Micro-Tokens
@@ -562,11 +563,10 @@ export function NaiwaBellyButton({
     );
   }
 
-  const outerTone = {
-    gold: 'from-[#FFE680] via-[#FFC928] to-[#F5A300] border-[#F5BF2B] shadow-[0_5px_0_0_#DB8600,0_12px_22px_-4px_rgba(240,155,10,0.42),inset_0_2px_2px_rgba(255,255,255,0.9)]',
-    jade: 'from-[#85D9AF] via-[#52B786] to-[#359164] border-[#76CE9F] shadow-[0_5px_0_0_#246E4A,0_12px_22px_-4px_rgba(53,145,100,0.38),inset_0_2px_2px_rgba(255,255,255,0.65)]',
-    blush:
-      'from-[#FFA8A8] via-[#FF7575] to-[#E34B4B] border-[#FF9999] shadow-[0_5px_0_0_#B83030,0_12px_22px_-4px_rgba(227,75,75,0.35),inset_0_2px_2px_rgba(255,255,255,0.65)]',
+  const variantMap = {
+    gold: 'primary' as const,
+    jade: 'accent' as const,
+    blush: 'danger' as const,
   }[tone];
 
   return (
@@ -576,41 +576,16 @@ export function NaiwaBellyButton({
         playMoltSfx('duang', skin);
         onClick?.(e);
       }}
-      style={{ fontFamily: "'Fredoka', 'PingFang SC', system-ui, sans-serif" }}
       className={cn(
-        'group relative inline-flex items-center justify-center rounded-full bg-gradient-to-b border select-none cursor-pointer',
-        'hover:-translate-y-0.5 active:translate-y-[4px] active:scale-x-[1.05] active:scale-y-[0.92] active:shadow-none',
-        'transition-all duration-150 ease-out',
-        outerPad,
-        outerTone,
+        'group relative inline-flex items-center justify-center bg-transparent border-0 p-0 select-none cursor-pointer focus:outline-none',
+        'hover:-translate-y-0.5 active:translate-y-1 active:scale-x-[1.04] active:scale-y-[0.92] transition-transform duration-150 ease-out',
         className
       )}
       {...props}
     >
-      {withPaws && (
-        <ToastedPawSvg
-          side="left"
-          className="-mr-1.5 z-20 transition-transform duration-150 group-hover:translate-x-0.5"
-        />
-      )}
-
-      <span
-        className={cn(
-          'relative z-10 inline-flex items-center gap-2 rounded-full font-black text-[#4A3208]',
-          'bg-gradient-to-b from-[#FFFFFF] via-[#FFFBF0] to-[#F7E8C6]',
-          'shadow-[inset_0_2px_3px_#FFFFFF,0_1px_3px_rgba(160,105,10,0.22)]',
-          bellyPad
-        )}
-      >
+      <NaiwaBodyButtonFrame variant={variantMap} size={size}>
         {children}
-      </span>
-
-      {withPaws && (
-        <ToastedPawSvg
-          side="right"
-          className="-ml-1.5 z-20 transition-transform duration-150 group-hover:-translate-x-0.5"
-        />
-      )}
+      </NaiwaBodyButtonFrame>
     </button>
   );
 }

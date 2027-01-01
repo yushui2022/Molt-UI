@@ -231,6 +231,20 @@ const NAIWA_SPRITE_URLS = [
   '/assets/ui-mouth-bubble.png',
   '/assets/ui-butt-puff-cloud.png',
   '/assets/ui-head-tunnel.png',
+  '/assets/ui-btn-head-left.png',
+  '/assets/ui-btn-belly-mid.png',
+  '/assets/ui-btn-butt-right.png',
+  '/assets/ui-btn-sage-left.png',
+  '/assets/ui-btn-sage-mid.png',
+  '/assets/ui-btn-sage-right.png',
+  '/assets/ui-btn-overheat-left.png',
+  '/assets/ui-btn-overheat-mid.png',
+  '/assets/ui-btn-overheat-right.png',
+  '/assets/ui-paw-cap-left.png',
+  '/assets/ui-paw-belly-mid.png',
+  '/assets/ui-card-torso-top.png',
+  '/assets/ui-card-torso-mid.png',
+  '/assets/ui-card-torso-bottom.png',
 ];
 
 let preloaded = false;
