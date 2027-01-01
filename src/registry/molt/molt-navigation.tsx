@@ -3,10 +3,10 @@ import { ChevronDown, ChevronRight, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { type MoltSkin, useMoltSkin } from './theme';
 import { playMoltSfx } from './sfx';
-import { Naiwa3DToken } from './molt-naiwa-primitives';
+import { NaiwaBodyButtonFrame } from './naiwa-frames';
 
 /* ============================================================================
- * 1. MoltNavbar — Complete App Navigation Bar / Millennium OS Taskbar
+ * 1. MoltNavbar — 100% 3-Slice 3D Stretched Horizontal Naiwa Body Navbar!
  * ========================================================================== */
 export interface MoltNavbarProps {
   skin?: MoltSkin;
@@ -88,49 +88,59 @@ export function MoltNavbar({
     );
   }
 
+  // 100% 3-Slice 3D Lying Naiwa Body Navbar (Left Head + Stretched Belly Links + Right `×` Butt)!
   return (
     <nav
       className={cn(
-        'flex flex-wrap items-center justify-between gap-3 px-5 py-2.5 rounded-full',
-        'bg-[#FFFDF8]/95 border border-[#EED394] shadow-[0_10px_28px_-8px_rgba(220,155,25,0.22),inset_0_2px_0_#FFFFFF]',
+        'relative flex items-stretch w-full select-none drop-shadow-[0_10px_20px_rgba(115,76,18,0.24)]',
         className
       )}
     >
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2">
-          <Naiwa3DToken size="md" mood="laugh" />
-          <span
-            style={{ fontFamily: "'Fredoka', 'PingFang SC', sans-serif" }}
-            className="font-black text-sm text-[#4A3510]"
-          >
-            {brand}
-          </span>
-        </div>
-        <div className="flex flex-wrap items-center gap-1">
+      <img
+        src="/assets/ui-btn-head-left.png"
+        alt=""
+        aria-hidden="true"
+        className="w-16 sm:w-20 h-auto object-fill shrink-0 block pointer-events-none z-10"
+      />
+      <div
+        style={{
+          backgroundImage: 'url(/assets/ui-btn-belly-mid.png)',
+          backgroundSize: '100% 100%',
+        }}
+        className="flex-1 min-w-0 -mx-[2px] py-3.5 px-2 flex flex-wrap items-center justify-between gap-2"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-black text-sm text-[#3D290C] mr-1">{brand}</span>
           {links.map((l) => (
             <button
               key={l.id}
               type="button"
               onClick={l.onClick}
               className={cn(
-                'px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer',
+                'px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer',
                 l.active
-                  ? 'bg-gradient-to-b from-[#FFE57F] to-[#FFB800] text-[#4A3208] shadow-sm'
-                  : 'text-[#856638] hover:text-[#4A3510] hover:bg-[#FFF3CC]/60'
+                  ? 'bg-[#4E3922] text-[#FAF2DF] shadow-sm'
+                  : 'text-[#6E5023] hover:text-[#2E1F10] hover:bg-[#E8D8B8]/55'
               )}
             >
               {l.label}
             </button>
           ))}
         </div>
+        <div className="shrink-0">{rightSlot}</div>
       </div>
-      <div>{rightSlot}</div>
+      <img
+        src="/assets/ui-btn-butt-right.png"
+        alt=""
+        aria-hidden="true"
+        className="w-16 sm:w-20 h-auto object-fill shrink-0 block pointer-events-none z-10"
+      />
     </nav>
   );
 }
 
 /* ============================================================================
- * 2. MoltBreadcrumb — Soft Custard Trail / DOS Cyber Path
+ * 2. MoltBreadcrumb — 3D Paper-Doll Arm-Linked Naiwa Trail (`ui-paper-doll-link.png`)!
  * ========================================================================== */
 export function MoltBreadcrumb({
   skin: skinOverride,
@@ -173,26 +183,22 @@ export function MoltBreadcrumb({
   }
 
   return (
-    <div
-      className={cn(
-        'inline-flex items-center flex-wrap gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFF8E3] border border-[#EED59A] text-xs font-bold text-[#7A5B2E]',
-        className
-      )}
-    >
+    <div className={cn('inline-flex items-center flex-wrap gap-1 select-none', className)}>
       {items.map((it, idx) => {
         const last = idx === items.length - 1;
         return (
           <React.Fragment key={idx}>
-            <span
-              className={cn(
-                last
-                  ? 'px-2.5 py-0.5 rounded-full bg-[#FFE074] text-[#4A3208]'
-                  : 'hover:text-[#4A3510] cursor-pointer'
-              )}
-            >
+            <NaiwaBodyButtonFrame variant={last ? 'primary' : 'secondary'} size="xs">
               {it.label}
-            </span>
-            {!last && <span className="text-[#D4AE5C]">•</span>}
+            </NaiwaBodyButtonFrame>
+            {!last && (
+              <img
+                src="/assets/ui-paper-doll-link.png"
+                alt=""
+                aria-hidden="true"
+                className="w-6 h-6 object-contain -mx-1 drop-shadow-sm"
+              />
+            )}
           </React.Fragment>
         );
       })}
@@ -201,7 +207,7 @@ export function MoltBreadcrumb({
 }
 
 /* ============================================================================
- * 3. MoltPagination — Interactive Page Switcher
+ * 3. MoltPagination — 3D Coal-Feet Kicking 3D Round Bald Naiwa Heads!
  * ========================================================================== */
 export function MoltPagination({
   skin: skinOverride,
@@ -219,6 +225,76 @@ export function MoltPagination({
   const skin = useMoltSkin(skinOverride);
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
+  if (skin === 'naiwa') {
+    return (
+      <div className={cn('inline-flex items-center gap-1.5 select-none', className)}>
+        <button
+          type="button"
+          disabled={page <= 1}
+          onClick={() => {
+            playMoltSfx('stomp', skin);
+            onPageChange(Math.max(1, page - 1));
+          }}
+          className="relative h-9 px-2 bg-transparent border-0 cursor-pointer disabled:opacity-35 transition-transform active:-translate-x-1 focus:outline-none"
+          title="左脚踢回上一页"
+        >
+          <img src="/assets/ui-foot-kick.png" alt="Prev" className="h-7 w-auto object-contain scale-x-[-1] drop-shadow-sm" />
+        </button>
+
+        {pages.map((p) => {
+          const active = p === page;
+          return (
+            <button
+              key={p}
+              type="button"
+              onClick={() => {
+                playMoltSfx('pop', skin);
+                onPageChange(p);
+              }}
+              className={cn(
+                'relative w-10 h-10 bg-transparent border-0 p-0 cursor-pointer transition-transform focus:outline-none',
+                active ? 'scale-[1.15] -translate-y-0.5' : 'opacity-75 hover:opacity-100 hover:scale-105'
+              )}
+            >
+              <img
+                src="/assets/ui-knob-head.png"
+                alt=""
+                aria-hidden="true"
+                className={cn(
+                  'w-full h-full object-contain drop-shadow-[0_4px_8px_rgba(115,76,18,0.28)]',
+                  active && 'scale-[1.12]'
+                )}
+              />
+              <span
+                className={cn(
+                  'absolute inset-0 flex items-center justify-center text-[11px] font-black',
+                  active
+                    ? 'text-[#FAF2DF] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]'
+                    : 'text-[#3D290C] bg-[#FAF2DF]/75 rounded-full m-2.5'
+                )}
+              >
+                {p}
+              </span>
+            </button>
+          );
+        })}
+
+        <button
+          type="button"
+          disabled={page >= totalPages}
+          onClick={() => {
+            playMoltSfx('stomp', skin);
+            onPageChange(Math.min(totalPages, page + 1));
+          }}
+          className="relative h-9 px-2 bg-transparent border-0 cursor-pointer disabled:opacity-35 transition-transform active:translate-x-1 focus:outline-none"
+          title="右脚踢向下一页"
+        >
+          <img src="/assets/ui-foot-kick.png" alt="Next" className="h-7 w-auto object-contain drop-shadow-sm" />
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className={cn('inline-flex items-center gap-1.5', className)}>
       <button
@@ -227,10 +303,7 @@ export function MoltPagination({
         onClick={() => onPageChange(Math.max(1, page - 1))}
         className={cn(
           'px-3 py-1.5 text-xs font-bold disabled:opacity-40 cursor-pointer transition-all',
-          skin === 'naiwa' &&
-            'rounded-full bg-white border border-[#EAD096] text-[#5C4014] shadow-[0_2.5px_0_0_#DEC089] active:translate-y-0.5',
-          skin === 'y2k' &&
-            'rounded-[2px] font-mono bg-gradient-to-b from-white to-[#94A3B8] text-black border border-white',
+          skin === 'y2k' && 'rounded-[2px] font-mono bg-gradient-to-b from-white to-[#94A3B8] text-black border border-white',
           skin === 'slop' && 'rounded-md bg-white border border-slate-200 text-slate-600'
         )}
       >
@@ -246,18 +319,12 @@ export function MoltPagination({
             onClick={() => onPageChange(p)}
             className={cn(
               'w-8 h-8 text-xs font-bold cursor-pointer transition-all',
-              skin === 'naiwa' &&
-                (active
-                  ? 'rounded-full bg-gradient-to-b from-[#FFE57F] via-[#FFC928] to-[#FFA800] text-[#4A3208] shadow-[0_3px_0_0_#E08900]'
-                  : 'rounded-full bg-[#FFFDF7] border border-[#EFE0B9] text-[#7A5B2E] hover:bg-[#FFF2C2]'),
               skin === 'y2k' &&
                 (active
                   ? 'rounded-[2px] font-mono bg-[#00F0FF] text-black border border-white shadow-[0_0_10px_#00F0FF]'
                   : 'rounded-[2px] font-mono bg-[#0C122B] text-[#94A3B8] border border-[#28386E] hover:text-white'),
               skin === 'slop' &&
-                (active
-                  ? 'rounded-md bg-indigo-600 text-white'
-                  : 'rounded-md bg-white border border-slate-200 text-slate-600 hover:bg-slate-50')
+                (active ? 'rounded-md bg-indigo-600 text-white' : 'rounded-md bg-white border border-slate-200 text-slate-600 hover:bg-slate-50')
             )}
           >
             {p}
@@ -271,10 +338,7 @@ export function MoltPagination({
         onClick={() => onPageChange(Math.min(totalPages, page + 1))}
         className={cn(
           'px-3 py-1.5 text-xs font-bold disabled:opacity-40 cursor-pointer transition-all',
-          skin === 'naiwa' &&
-            'rounded-full bg-white border border-[#EAD096] text-[#5C4014] shadow-[0_2.5px_0_0_#DEC089] active:translate-y-0.5',
-          skin === 'y2k' &&
-            'rounded-[2px] font-mono bg-gradient-to-b from-white to-[#94A3B8] text-black border border-white',
+          skin === 'y2k' && 'rounded-[2px] font-mono bg-gradient-to-b from-white to-[#94A3B8] text-black border border-white',
           skin === 'slop' && 'rounded-md bg-white border border-slate-200 text-slate-600'
         )}
       >
@@ -285,7 +349,7 @@ export function MoltPagination({
 }
 
 /* ============================================================================
- * 4. MoltAccordion — Collapsible Belly Folds / Cyber Registry Tree
+ * 4. MoltAccordion — 3D Stacked Fat Belly Rolls (`ui-jaw-top` + `ui-chin-roll` + `ui-card-torso-bottom`)!
  * ========================================================================== */
 export interface MoltAccordionItem {
   id: string;
@@ -307,6 +371,67 @@ export function MoltAccordion({
   const skin = useMoltSkin(skinOverride);
   const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? items[0]?.id ?? null);
 
+  if (skin === 'naiwa') {
+    return (
+      <div className={cn('w-full flex flex-col items-center select-none', className)}>
+        <img
+          src="/assets/ui-jaw-top.png"
+          alt=""
+          aria-hidden="true"
+          className="w-40 h-auto block -mb-2 z-20 pointer-events-none drop-shadow-sm"
+        />
+        <div className="w-full space-y-1.5">
+          {items.map((it) => {
+            const isOpen = openId === it.id;
+            return (
+              <div key={it.id} className="w-full flex flex-col items-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playMoltSfx('duang', skin);
+                    setOpenId(isOpen ? null : it.id);
+                  }}
+                  style={{
+                    backgroundImage: 'url(/assets/ui-chin-roll.png)',
+                    backgroundSize: '100% 100%',
+                  }}
+                  className="w-full py-3 px-6 flex items-center justify-between text-xs sm:text-sm font-black text-[#3D290C] cursor-pointer drop-shadow-[0_5px_10px_rgba(120,78,16,0.22)] hover:scale-[1.01] transition-transform focus:outline-none"
+                >
+                  <span className="px-3 py-0.5 rounded-full bg-[#FAF2DF]/90 shadow-sm truncate">
+                    {it.title}
+                  </span>
+                  <ChevronDown
+                    className={cn(
+                      'w-4 h-4 shrink-0 ml-2 transition-transform duration-200',
+                      isOpen && 'rotate-180'
+                    )}
+                  />
+                </button>
+                {isOpen && (
+                  <div
+                    style={{
+                      backgroundImage: 'url(/assets/ui-card-torso-mid.png)',
+                      backgroundSize: '100% 100%',
+                    }}
+                    className="w-[92%] -mt-1 px-[10%] py-3.5 text-xs font-bold text-[#4E3922] leading-relaxed animate-molt-pop"
+                  >
+                    {it.content}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <img
+          src="/assets/ui-card-torso-bottom.png"
+          alt=""
+          aria-hidden="true"
+          className="w-48 h-auto block -mt-1 pointer-events-none drop-shadow-sm"
+        />
+      </div>
+    );
+  }
+
   return (
     <div className={cn('space-y-2.5 w-full', className)}>
       {items.map((it) => {
@@ -316,10 +441,7 @@ export function MoltAccordion({
             key={it.id}
             className={cn(
               'overflow-hidden transition-all',
-              skin === 'naiwa' &&
-                'rounded-[22px] bg-[#FFFDF8] border border-[#EFD696] shadow-[0_6px_18px_-6px_rgba(210,150,25,0.16)]',
-              skin === 'y2k' &&
-                'rounded-[2px] bg-[#090E22] border border-[#263875]',
+              skin === 'y2k' && 'rounded-[2px] bg-[#090E22] border border-[#263875]',
               skin === 'slop' && 'rounded-xl bg-white border border-slate-200'
             )}
           >
@@ -331,29 +453,20 @@ export function MoltAccordion({
               }}
               className={cn(
                 'w-full flex items-center justify-between px-4 py-3 text-left text-xs sm:text-sm font-bold cursor-pointer transition-colors',
-                skin === 'naiwa' && 'text-[#4A3510] hover:bg-[#FFF6DA]/70',
                 skin === 'y2k' && 'font-mono text-[#00F0FF] hover:bg-[#111B3E]',
                 skin === 'slop' && 'text-slate-800 font-medium hover:bg-slate-50'
               )}
             >
               <span className="flex items-center gap-2">
-                {skin === 'naiwa' && (
-                  <Naiwa3DToken size="sm" mood={isOpen ? 'laugh' : 'deadpan'} />
-                )}
-                {skin === 'y2k' && (
-                  <span className="text-[#CCFF00]">{isOpen ? '[-]' : '[+]'}</span>
-                )}
+                {skin === 'y2k' && <span className="text-[#CCFF00]">{isOpen ? '[-]' : '[+]'}</span>}
                 {it.title}
               </span>
-              <ChevronDown
-                className={cn('w-4 h-4 shrink-0 transition-transform duration-200', isOpen && 'rotate-180')}
-              />
+              <ChevronDown className={cn('w-4 h-4 shrink-0 transition-transform duration-200', isOpen && 'rotate-180')} />
             </button>
             {isOpen && (
               <div
                 className={cn(
                   'px-4 pb-3.5 pt-2 text-xs leading-relaxed animate-molt-pop',
-                  skin === 'naiwa' && 'text-[#7A5B2E] font-semibold border-t border-[#F6E6BE]/70',
                   skin === 'y2k' && 'font-mono text-slate-300 border-t border-[#1C2A59]',
                   skin === 'slop' && 'text-slate-600 border-t border-slate-100'
                 )}
@@ -369,7 +482,7 @@ export function MoltAccordion({
 }
 
 /* ============================================================================
- * 5. MoltStepper — Multi-Stage Progress Stepper
+ * 5. MoltStepper — 3D Standing / Stomped Naiwa Body Nodes Linked by Clay Arms!
  * ========================================================================== */
 export function MoltStepper({
   skin: skinOverride,
@@ -380,11 +493,68 @@ export function MoltStepper({
 }: {
   skin?: MoltSkin;
   steps: string[];
-  currentStep: number; // 0-indexed
+  currentStep: number;
   onStepClick?: (index: number) => void;
   className?: string;
 }) {
   const skin = useMoltSkin(skinOverride);
+
+  if (skin === 'naiwa') {
+    return (
+      <div className={cn('flex items-center justify-between w-full gap-1 select-none', className)}>
+        {steps.map((label, idx) => {
+          const done = idx < currentStep;
+          const active = idx === currentStep;
+          const sprite = done
+            ? '/assets/ui-tofu-stomped.png'
+            : active
+            ? '/assets/ui-otp-naiwa.png'
+            : '/assets/ui-tofu-cube.png';
+          return (
+            <React.Fragment key={idx}>
+              <button
+                type="button"
+                onClick={() => {
+                  playMoltSfx('pop', skin);
+                  onStepClick?.(idx);
+                }}
+                className={cn(
+                  'flex flex-col sm:flex-row items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer text-left transition-transform focus:outline-none',
+                  active ? 'scale-105' : !done && 'opacity-65 hover:opacity-100'
+                )}
+              >
+                <div className="relative w-11 h-12 shrink-0 flex items-center justify-center">
+                  <img src={sprite} alt="" className="w-full h-full object-contain drop-shadow-sm" />
+                  {!done && (
+                    <span className="absolute top-[50%] text-[10px] font-black text-[#3D290C]">
+                      {idx + 1}
+                    </span>
+                  )}
+                </div>
+                <span
+                  className={cn(
+                    'text-xs font-black hidden sm:inline',
+                    active ? 'text-[#3D290C]' : 'text-[#7A5C32]'
+                  )}
+                >
+                  {label}
+                </span>
+              </button>
+              {idx < steps.length - 1 && (
+                <div
+                  style={{
+                    backgroundImage: 'url(/assets/ui-chin-roll.png)',
+                    backgroundSize: '100% 100%',
+                  }}
+                  className={cn('flex-1 h-3 transition-opacity', done ? 'opacity-100' : 'opacity-35')}
+                />
+              )}
+            </React.Fragment>
+          );
+        })}
+      </div>
+    );
+  }
 
   return (
     <div className={cn('flex items-center justify-between w-full gap-2', className)}>
@@ -401,14 +571,6 @@ export function MoltStepper({
               <span
                 className={cn(
                   'w-7 h-7 flex items-center justify-center text-xs font-bold shrink-0 transition-all',
-                  skin === 'naiwa' &&
-                    cn(
-                      'rounded-full',
-                      done && 'bg-gradient-to-b from-[#7CD4A6] to-[#3B9B6C] text-white shadow-sm',
-                      active &&
-                        'bg-gradient-to-b from-[#FFE57F] via-[#FFC928] to-[#FFA800] text-[#4A3208] shadow-[0_3px_8px_rgba(245,158,11,0.4)] scale-110',
-                      !done && !active && 'bg-[#F6EAD0] text-[#9C7D4C]'
-                    ),
                   skin === 'y2k' &&
                     cn(
                       'rounded-[2px] font-mono border',
@@ -430,7 +592,6 @@ export function MoltStepper({
               <span
                 className={cn(
                   'text-xs font-bold hidden sm:inline',
-                  skin === 'naiwa' && (active ? 'text-[#4A3510]' : 'text-[#9C7D4C]'),
                   skin === 'y2k' && cn('font-mono uppercase', active ? 'text-[#00F0FF]' : 'text-slate-500'),
                   skin === 'slop' && (active ? 'text-slate-900 font-medium' : 'text-slate-400 font-normal')
                 )}
@@ -442,7 +603,6 @@ export function MoltStepper({
               <div
                 className={cn(
                   'flex-1 h-1 rounded-full',
-                  skin === 'naiwa' && (done ? 'bg-[#5BB98C]' : 'bg-[#EFE0BC]'),
                   skin === 'y2k' && (done ? 'bg-[#00F0FF] shadow-[0_0_6px_#00F0FF]' : 'bg-[#1A254B]'),
                   skin === 'slop' && (done ? 'bg-indigo-600' : 'bg-slate-200')
                 )}

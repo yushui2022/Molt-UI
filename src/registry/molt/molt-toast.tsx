@@ -77,35 +77,44 @@ export function MoltToast({
     );
   }
 
-  // Authentic 3D Soft-Clay Naiwa Custard Toast
+  // 100% 3D Body-Built Naiwa Toast: 3-slice stretched horizontal Naiwa body with upside-down kicking coal legs!
+  const isChaos = mood === 'chaos' || nudging;
   return (
     <div
       onClick={triggerNudge}
       className={cn(
-        'relative flex items-center gap-3.5 rounded-[24px] p-3.5 px-4 cursor-pointer select-none',
-        'bg-gradient-to-r from-[#FFF6D6] via-[#FFF9E6] to-[#FFFDF5]',
-        'border-2 border-[#ECCB72] shadow-[0_10px_24px_-6px_rgba(230,160,20,0.22),inset_0_1.5px_0_#FFFFFF]',
+        'relative flex items-stretch w-full cursor-pointer select-none pt-3 drop-shadow-[0_10px_18px_rgba(115,76,18,0.26)]',
         nudging && 'animate-molt-nudge',
         className
       )}
-      title="点击抖动一下大肚肚提示卡"
+      title="点击震动这只横躺的 3D 奶娃肉身通知条"
     >
       <img
-        src={mood === 'chaos' || nudging ? '/assets/naiwa-chaos.png' : '/assets/naiwa-stare.png'}
-        alt="Naiwa Toast"
-        className="w-10 h-10 object-contain shrink-0 drop-shadow-sm"
+        src={isChaos ? '/assets/ui-btn-overheat-left.png' : '/assets/ui-btn-head-left.png'}
+        alt=""
+        aria-hidden="true"
+        className="w-20 h-auto object-fill shrink-0 block pointer-events-none z-10"
       />
-      <div className="min-w-0">
-        <p
-          style={{ fontFamily: "'Fredoka', 'PingFang SC', system-ui, sans-serif" }}
-          className="text-sm font-black text-[#4A3510]"
-        >
-          {title}
-        </p>
+      <div
+        style={{
+          backgroundImage: isChaos
+            ? 'url(/assets/ui-btn-overheat-mid.png)'
+            : 'url(/assets/ui-btn-belly-mid.png)',
+          backgroundSize: '100% 100%',
+        }}
+        className="flex-1 min-w-0 -mx-[2px] py-4 px-2 flex flex-col justify-center"
+      >
+        <p className="text-xs sm:text-sm font-black text-[#3D290C] truncate">{title}</p>
         {description && (
-          <p className="text-xs font-semibold text-[#8A6A3A] mt-0.5">{description}</p>
+          <p className="text-[11px] font-bold text-[#6E5023] truncate mt-0.5">{description}</p>
         )}
       </div>
+      <img
+        src={isChaos ? '/assets/ui-btn-overheat-right.png' : '/assets/ui-btn-butt-right.png'}
+        alt=""
+        aria-hidden="true"
+        className="w-20 h-auto object-fill shrink-0 block pointer-events-none z-10"
+      />
     </div>
   );
 }
