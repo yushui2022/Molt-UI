@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Code2, Copy, Eye, RotateCcw, Terminal } from 'lucide-react';
-import { useMolt, MoltCodeBlock } from '@/registry/molt';
+import { useMolt, MoltCodeBlock, NaiwaBodyButtonFrame } from '@/registry/molt';
 import { cn } from '@/lib/utils';
 
 export interface StudioStageProps {
@@ -54,7 +54,7 @@ export function StudioStage({
         'group relative flex flex-col overflow-visible transition-shadow duration-200 hover:z-20 focus-within:z-30',
         span === 'wide' ? 'xl:col-span-2' : 'xl:col-span-1',
         isNaiwa &&
-          'rounded-[26px] bg-[#FFFDF9] border border-[#EFE0B8] shadow-[0_8px_28px_-10px_rgba(195,140,25,0.16)] hover:border-[#E8C468] hover:shadow-[0_14px_36px_-10px_rgba(195,140,25,0.24)]',
+          'rounded-[24px] bg-[#FAF2DF] border-[4px] border-[#DF9E1E] shadow-[inset_0_2px_6px_rgba(125,82,14,0.15),0_10px_24px_-8px_rgba(115,76,18,0.22)] hover:border-[#C98810]',
         isY2K &&
           'rounded-[3px] bg-[#080D21] border border-[#1E2F66] shadow-[0_8px_28px_rgba(0,0,0,0.55)] hover:border-[#00F0FF]/70',
         isSlop &&
@@ -65,7 +65,7 @@ export function StudioStage({
       <div
         className={cn(
           'flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b',
-          isNaiwa && 'rounded-t-[25px] bg-[#FFFBF0]/85 border-[#F3E5C2]',
+          isNaiwa && 'rounded-t-[20px] bg-[#EFE3CA] border-[#D9C295]',
           isY2K && 'rounded-t-[2px] bg-[#0C1330] border-[#1D2D60]',
           isSlop && 'rounded-t-[15px] bg-slate-50/70 border-slate-200/80'
         )}
@@ -91,22 +91,27 @@ export function StudioStage({
           >
             {zhTitle}
           </span>
-          {badge && (
-            <span
-              className={cn(
-                'px-2 py-0.5 text-[10px] font-black uppercase tracking-wider shrink-0',
-                isNaiwa &&
-                  (badgeTone === '3d'
-                    ? 'rounded-full bg-gradient-to-r from-[#FFE37E] to-[#FFC425] text-[#4A3208]'
-                    : 'rounded-full bg-[#E6F7EE] text-[#1F6642]'),
-                isY2K &&
-                  'rounded-[2px] bg-[#FF2A85]/20 text-[#FF9CEE] border border-[#FF2A85]/50 font-mono',
-                isSlop && 'rounded-full bg-indigo-50 text-indigo-600 font-semibold'
-              )}
-            >
-              {badge}
-            </span>
-          )}
+          {badge &&
+            (isNaiwa ? (
+              <NaiwaBodyButtonFrame
+                variant={badgeTone === '3d' ? 'primary' : 'accent'}
+                size="xs"
+                className="shrink-0"
+              >
+                {badge}
+              </NaiwaBodyButtonFrame>
+            ) : (
+              <span
+                className={cn(
+                  'px-2 py-0.5 text-[10px] font-black uppercase tracking-wider shrink-0',
+                  isY2K &&
+                    'rounded-[2px] bg-[#FF2A85]/20 text-[#FF9CEE] border border-[#FF2A85]/50 font-mono',
+                  isSlop && 'rounded-full bg-indigo-50 text-indigo-600 font-semibold'
+                )}
+              >
+                {badge}
+              </span>
+            ))}
         </div>
 
         {/* Right Controls: Preview / Code Segmented Toggle + Reset + Copy */}
@@ -114,7 +119,7 @@ export function StudioStage({
           <div
             className={cn(
               'inline-flex p-0.5',
-              isNaiwa && 'rounded-full bg-[#F6E9C7] border border-[#EAD39C]',
+              isNaiwa && 'rounded-lg bg-[#E4D4B5] border border-[#C9B082]',
               isY2K && 'rounded-[2px] bg-[#050816] border border-[#24366E]',
               isSlop && 'rounded-lg bg-slate-200/70'
             )}
@@ -126,8 +131,8 @@ export function StudioStage({
                 'inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold cursor-pointer transition-all whitespace-nowrap',
                 isNaiwa &&
                   (tab === 'preview'
-                    ? 'rounded-full bg-white text-[#4A3510] shadow-sm'
-                    : 'rounded-full text-[#8C6D3F] hover:text-[#4A3510]'),
+                    ? 'rounded-md bg-[#4E3922] text-[#FAF2DF] shadow-sm'
+                    : 'rounded-md text-[#6E5023] hover:text-[#2E1F10]'),
                 isY2K &&
                   (tab === 'preview'
                     ? 'rounded-[2px] bg-[#00F0FF] text-black font-mono'
@@ -148,8 +153,8 @@ export function StudioStage({
                 'inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold cursor-pointer transition-all whitespace-nowrap',
                 isNaiwa &&
                   (tab === 'code'
-                    ? 'rounded-full bg-white text-[#4A3510] shadow-sm'
-                    : 'rounded-full text-[#8C6D3F] hover:text-[#4A3510]'),
+                    ? 'rounded-md bg-[#4E3922] text-[#FAF2DF] shadow-sm'
+                    : 'rounded-md text-[#6E5023] hover:text-[#2E1F10]'),
                 isY2K &&
                   (tab === 'code'
                     ? 'rounded-[2px] bg-[#00F0FF] text-black font-mono'
@@ -185,7 +190,7 @@ export function StudioStage({
             title="复制 JSX 代码"
             className={cn(
               'inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold cursor-pointer transition-colors whitespace-nowrap',
-              isNaiwa && 'rounded-full bg-[#FFF2C2] text-[#5C3D08] hover:bg-[#FFE484]',
+              isNaiwa && 'rounded-md bg-[#4E3922] text-[#FAF2DF] hover:bg-[#332414]',
               isY2K &&
                 'rounded-[2px] bg-[#14204A] text-[#CCFF00] border border-[#00F0FF]/40 font-mono hover:bg-[#00F0FF] hover:text-black',
               isSlop &&
@@ -229,7 +234,7 @@ export function StudioStage({
             canvasHeight === 'tall' ? 'min-h-[290px]' : 'min-h-[220px]',
             !hasFooter &&
               (isNaiwa ? 'rounded-b-[25px]' : isY2K ? 'rounded-b-[2px]' : 'rounded-b-[15px]'),
-            isNaiwa && 'bg-gradient-to-b from-[#FFFDF9] to-[#FFF9EB]/70',
+            isNaiwa && 'bg-[#FAF2DF]',
             isY2K && 'bg-[#060A1A]',
             isSlop && 'bg-slate-50/40'
           )}

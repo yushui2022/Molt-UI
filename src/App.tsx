@@ -24,8 +24,10 @@ import {
   MoltEyes,
   MoltKbd,
   MoltMarquee,
+  NaiwaBellyBoxFrame,
   NaiwaBellyButton,
   NaiwaBlownBubbleChat,
+  NaiwaBodyButtonFrame,
   NaiwaButtCheekSegmented,
   NaiwaButtCloseButton,
   NaiwaCrossEyedSlider,
@@ -38,6 +40,7 @@ import {
   NaiwaPancakeButton,
   NaiwaPancakeStackMenu,
   NaiwaPootCloudToast,
+  NaiwaSausageFrame,
   NaiwaSplitLegsSwitch,
   NaiwaStompCheckbox,
   NaiwaStretchMouthInput,
@@ -244,6 +247,20 @@ export default function App() {
                 ] as { id: TopRoute; label: string }[]
               ).map((item) => {
                 const active = route === item.id;
+                if (isNaiwa && active) {
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setRoute(item.id)}
+                      className="bg-transparent border-0 p-0 cursor-pointer shrink-0 focus:outline-none"
+                    >
+                      <NaiwaBodyButtonFrame variant="primary" size="xs">
+                        {item.label}
+                      </NaiwaBodyButtonFrame>
+                    </button>
+                  );
+                }
                 return (
                   <button
                     key={item.id}
@@ -251,10 +268,7 @@ export default function App() {
                     onClick={() => setRoute(item.id)}
                     className={cn(
                       'px-2.5 py-1.5 text-xs font-bold cursor-pointer transition-all whitespace-nowrap shrink-0',
-                      isNaiwa &&
-                        (active
-                          ? 'rounded-full bg-[#FFF0B8] text-[#4A3208]'
-                          : 'rounded-full text-[#7A5B2E] hover:text-[#4A3510] hover:bg-[#FFF6DC]/60'),
+                      isNaiwa && 'rounded-lg text-[#6E5023] hover:text-[#2E1F10] hover:bg-[#E8D8B8]/60 font-black',
                       isY2K &&
                         (active
                           ? 'rounded-[2px] bg-[#00F0FF]/20 text-[#00F0FF] font-mono border border-[#00F0FF]/50'
@@ -273,29 +287,44 @@ export default function App() {
           </div>
 
           {/* Right: Search ⌘K + Universe Switcher + GitHub */}
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setCmdOpen(true)}
-              className={cn(
-                'hidden lg:inline-flex items-center justify-between gap-4 w-52 px-3 py-1.5 text-xs cursor-pointer transition-all',
-                isNaiwa && 'rounded-full bg-white border border-[#EAD096] text-[#8C6D3F] hover:border-[#FFB800]',
-                isY2K && 'rounded-[2px] bg-[#0A1028] border border-[#24366E] text-slate-400 font-mono hover:border-[#00F0FF]',
-                isSlop && 'rounded-lg bg-slate-100 border border-slate-200 text-slate-500'
-              )}
-            >
-              <span className="inline-flex items-center gap-1.5 truncate">
-                <Search className="w-3.5 h-3.5 shrink-0" />
-                <span>Search docs...</span>
-              </span>
-              <MoltKbd>⌘K</MoltKbd>
-            </button>
+          <div className="flex items-center gap-2 shrink-0">
+            {isNaiwa ? (
+              <button
+                type="button"
+                onClick={() => setCmdOpen(true)}
+                className="hidden xl:inline-flex bg-transparent border-0 p-0 cursor-pointer focus:outline-none hover:scale-[1.02] transition-transform"
+              >
+                <NaiwaBodyButtonFrame variant="secondary" size="xs">
+                  <Search className="w-3 h-3 shrink-0" />
+                  <span>搜组件</span>
+                  <span className="px-1 py-0.2 rounded bg-[#4E3922] text-[#FAF2DF] text-[9px] font-mono">
+                    ⌘K
+                  </span>
+                </NaiwaBodyButtonFrame>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setCmdOpen(true)}
+                className={cn(
+                  'hidden lg:inline-flex items-center justify-between gap-4 w-52 px-3 py-1.5 text-xs cursor-pointer transition-all',
+                  isY2K && 'rounded-[2px] bg-[#0A1028] border border-[#24366E] text-slate-400 font-mono hover:border-[#00F0FF]',
+                  isSlop && 'rounded-lg bg-slate-100 border border-slate-200 text-slate-500'
+                )}
+              >
+                <span className="inline-flex items-center gap-1.5 truncate">
+                  <Search className="w-3.5 h-3.5 shrink-0" />
+                  <span>Search docs...</span>
+                </span>
+                <MoltKbd>⌘K</MoltKbd>
+              </button>
+            )}
 
-            {/* Compact 3-Universe Pill Switcher */}
+            {/* Compact 3-Universe Switcher */}
             <div
               className={cn(
                 'inline-flex items-center p-0.5',
-                isNaiwa && 'rounded-full bg-[#F8ECCE] border border-[#E8CE90]',
+                isNaiwa && 'rounded-xl bg-[#EADBC0] border-2 border-[#C9A86A]',
                 isY2K && 'rounded-[2px] bg-[#0B122C] border border-[#263973]',
                 isSlop && 'rounded-lg bg-slate-100 border border-slate-200'
               )}
@@ -309,11 +338,11 @@ export default function App() {
                     type="button"
                     onClick={() => setSkin(s)}
                     className={cn(
-                      'px-2.5 py-1 text-[11px] font-bold cursor-pointer transition-all whitespace-nowrap',
+                      'px-2.5 py-1 text-[11px] font-black cursor-pointer transition-all whitespace-nowrap',
                       isNaiwa &&
                         (active
-                          ? 'rounded-full bg-gradient-to-b from-[#FFE57F] to-[#FFA800] text-[#4A3208] shadow-sm'
-                          : 'rounded-full text-[#856638] hover:text-[#4A3510]'),
+                          ? 'rounded-lg bg-[#4E3922] text-[#FAF2DF] shadow-sm'
+                          : 'rounded-lg text-[#6E5023] hover:text-[#2E1F10]'),
                       isY2K &&
                         (active
                           ? 'rounded-[2px] bg-gradient-to-r from-[#00F0FF] to-[#FF2A85] text-black font-mono'
@@ -330,20 +359,33 @@ export default function App() {
               })}
             </div>
 
-            <a
-              href="https://github.com/yushui2022/Molt-UI"
-              target="_blank"
-              rel="noreferrer"
-              className={cn(
-                'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-all',
-                isNaiwa && 'rounded-full bg-[#4A3510] text-[#FFF8E3] hover:opacity-90',
-                isY2K && 'rounded-[2px] bg-[#00F0FF] text-black font-mono shadow-[0_0_12px_rgba(0,240,255,0.5)]',
-                isSlop && 'rounded-lg bg-slate-900 text-white'
-              )}
-            >
-              <Github className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Star</span>
-            </a>
+            {isNaiwa ? (
+              <a
+                href="https://github.com/yushui2022/Molt-UI"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex hover:scale-105 transition-transform"
+              >
+                <NaiwaBodyButtonFrame variant="secondary" size="xs">
+                  <Github className="w-3 h-3" />
+                  <span className="hidden sm:inline">Star</span>
+                </NaiwaBodyButtonFrame>
+              </a>
+            ) : (
+              <a
+                href="https://github.com/yushui2022/Molt-UI"
+                target="_blank"
+                rel="noreferrer"
+                className={cn(
+                  'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-all',
+                  isY2K && 'rounded-[2px] bg-[#00F0FF] text-black font-mono shadow-[0_0_12px_rgba(0,240,255,0.5)]',
+                  isSlop && 'rounded-lg bg-slate-900 text-white'
+                )}
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Star</span>
+              </a>
+            )}
           </div>
         </div>
 
@@ -402,21 +444,32 @@ export default function App() {
           <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-7 space-y-6">
-                <div
-                  onClick={() => jumpToDocs('buttons')}
-                  className={cn(
-                    'inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold cursor-pointer transition-all',
-                    isNaiwa &&
-                      'rounded-full bg-white/90 border border-[#E8CE90] text-[#5C4014] shadow-sm hover:border-[#FFB300]',
-                    isY2K &&
-                      'rounded-[2px] bg-[#0B1433] border border-[#00F0FF]/60 text-[#00F0FF] font-mono',
-                    isSlop && 'rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100'
-                  )}
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
-                  <span>New in v1.0 · 178 个跨宇宙组件 · 全新 114 款「长在奶娃肉身上」的解剖级 3D 控件上线</span>
-                  <ArrowRight className="w-3.5 h-3.5 opacity-60" />
-                </div>
+                {isNaiwa ? (
+                  <button
+                    type="button"
+                    onClick={() => jumpToDocs('head-anatomy')}
+                    className="bg-transparent border-0 p-0 cursor-pointer text-left hover:-translate-y-0.5 transition-transform focus:outline-none max-w-full"
+                  >
+                    <NaiwaBodyButtonFrame variant="secondary" size="sm">
+                      <Sparkles className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
+                      <span className="truncate">v1.0 · 全套 178 组件已升级纯 3D 奶娃肉身构建（零果冻胶囊）</span>
+                      <ArrowRight className="w-3.5 h-3.5 opacity-70 shrink-0" />
+                    </NaiwaBodyButtonFrame>
+                  </button>
+                ) : (
+                  <div
+                    onClick={() => jumpToDocs('buttons')}
+                    className={cn(
+                      'inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold cursor-pointer transition-all',
+                      isY2K && 'rounded-[2px] bg-[#0B1433] border border-[#00F0FF]/60 text-[#00F0FF] font-mono',
+                      isSlop && 'rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100'
+                    )}
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
+                    <span>New in v1.0 · 178 Multi-Universe Components &amp; Agent Skills</span>
+                    <ArrowRight className="w-3.5 h-3.5 opacity-60" />
+                  </div>
+                )}
 
                 <h1
                   style={{
@@ -486,43 +539,76 @@ export default function App() {
                   </MoltButton>
                 </div>
 
-                {/* Crisp CLI Pill + Metric Counters */}
+                {/* 3D Sausage CLI Body Bar + Metric Counters */}
                 <div className="pt-2 space-y-4">
-                  <div
-                    className={cn(
-                      'inline-flex items-center gap-3 px-4 py-2.5 max-w-full',
-                      isNaiwa && 'rounded-full bg-white border border-[#E8CE90] shadow-sm',
-                      isY2K && 'rounded-[2px] bg-[#080E24] border border-[#00F0FF]/60',
-                      isSlop && 'rounded-xl bg-white border border-slate-200'
-                    )}
-                  >
-                    <Terminal className="w-4 h-4 shrink-0 text-[#4FB383]" />
-                    <code className={cn('text-xs sm:text-sm font-mono font-bold truncate', isY2K && 'text-[#CCFF00]')}>
-                      {installCmd}
-                    </code>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        navigator.clipboard.writeText(installCmd);
-                        setCopiedCmd(true);
-                        setTimeout(() => setCopiedCmd(false), 1600);
-                      }}
+                  {isNaiwa ? (
+                    <div className="w-full max-w-2xl">
+                      <NaiwaSausageFrame
+                        size="md"
+                        buttTitle="戳 × 屁股复制安装命令"
+                        onButtClick={() => {
+                          navigator.clipboard.writeText(installCmd);
+                          setCopiedCmd(true);
+                          setTimeout(() => setCopiedCmd(false), 1600);
+                        }}
+                      >
+                        <div className="w-full flex items-center justify-between gap-2 min-w-0">
+                          <span className="inline-flex items-center gap-2 min-w-0">
+                            <Terminal className="w-4 h-4 shrink-0 text-[#6E5023]" />
+                            <code className="text-xs sm:text-sm font-mono font-black text-[#3D290C] truncate">
+                              {installCmd}
+                            </code>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(installCmd);
+                              setCopiedCmd(true);
+                              setTimeout(() => setCopiedCmd(false), 1600);
+                            }}
+                            className="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#4E3922] text-[#FAF2DF] text-[11px] font-black cursor-pointer hover:bg-[#332414]"
+                          >
+                            {copiedCmd ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                            <span>{copiedCmd ? '已吞入' : 'Copy'}</span>
+                          </button>
+                        </div>
+                      </NaiwaSausageFrame>
+                    </div>
+                  ) : (
+                    <div
                       className={cn(
-                        'shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold cursor-pointer',
-                        isNaiwa && 'rounded-full bg-[#FFF0B8] text-[#5C3D08] hover:bg-[#FFE285]',
-                        isY2K && 'rounded-[2px] bg-[#00F0FF] text-black font-mono',
-                        isSlop && 'rounded bg-slate-100 text-slate-700'
+                        'inline-flex items-center gap-3 px-4 py-2.5 max-w-full',
+                        isY2K && 'rounded-[2px] bg-[#080E24] border border-[#00F0FF]/60',
+                        isSlop && 'rounded-xl bg-white border border-slate-200'
                       )}
                     >
-                      {copiedCmd ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                      <span>{copiedCmd ? 'Copied' : 'Copy'}</span>
-                    </button>
-                  </div>
+                      <Terminal className="w-4 h-4 shrink-0 text-[#00F0FF]" />
+                      <code className={cn('text-xs sm:text-sm font-mono font-bold truncate', isY2K && 'text-[#CCFF00]')}>
+                        {installCmd}
+                      </code>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText(installCmd);
+                          setCopiedCmd(true);
+                          setTimeout(() => setCopiedCmd(false), 1600);
+                        }}
+                        className={cn(
+                          'shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold cursor-pointer',
+                          isY2K && 'rounded-[2px] bg-[#00F0FF] text-black font-mono',
+                          isSlop && 'rounded bg-slate-100 text-slate-700'
+                        )}
+                      >
+                        {copiedCmd ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        <span>{copiedCmd ? 'Copied' : 'Copy'}</span>
+                      </button>
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-xl pt-1">
                     {[
-                      { k: '178 个', v: '全量跨宇宙组件' },
-                      { k: '58 张', v: '3D 奶娃肉身精灵' },
+                      { k: '178 个', v: '100% 肉身构建组件' },
+                      { k: '75 张', v: '原创 3D 奶娃切片' },
                       { k: '6 套', v: '整站实战 Blocks' },
                       { k: '3 份', v: '内置 Agent Skills' },
                     ].map((m) => (
@@ -535,28 +621,36 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Hero Right Sculptural Visual Card */}
+              {/* Hero Right 100% 3D Swallowed-Torso Sculptural Stage */}
               <div className="lg:col-span-5 flex justify-center">
                 {isNaiwa && (
-                  <div className="relative w-full max-w-md rounded-[36px] bg-gradient-to-b from-[#FFFFFF] via-[#FFF9E8] to-[#FFEFBF] border border-[#ECCB76] shadow-[0_28px_60px_-15px_rgba(205,145,20,0.28),inset_0_2px_0_#FFF] p-7 flex flex-col items-center">
-                    <div className="w-full flex items-center justify-between mb-2">
-                      <MoltBadge tone="mint">● 3D Soft-Clay Engine</MoltBadge>
-                      <span className="text-[11px] font-mono opacity-60">CLICK TO POKE</span>
+                  <NaiwaBellyBoxFrame
+                    showHead
+                    showFeet
+                    className="w-full max-w-md"
+                    bellyClassName="p-3 sm:p-4 flex flex-col items-center"
+                  >
+                    <div className="w-full flex items-center justify-between gap-2 mb-1">
+                      <MoltBadge tone="mint">● 3D Clay Body Engine</MoltBadge>
+                      <span className="text-[10px] font-mono font-bold text-[#7A5C32]">CLICK TO POKE</span>
                     </div>
-                    <div className="relative w-56 h-56 cursor-pointer select-none group" onClick={() => setChaosHero((c) => !c)}>
+                    <div
+                      className="relative w-52 h-52 cursor-pointer select-none group"
+                      onClick={() => setChaosHero((c) => !c)}
+                    >
                       <img
                         src="/assets/naiwa-stare.png"
                         alt="Molt-UI 3D Mascot Idle"
                         className={cn(
-                          'absolute inset-0 w-full h-full object-contain transition-all duration-200 group-hover:scale-105 drop-shadow-[0_16px_24px_rgba(170,115,15,0.25)]',
+                          'absolute inset-0 w-full h-full object-contain transition-all duration-200 group-hover:scale-105 drop-shadow-[0_16px_24px_rgba(120,78,16,0.28)]',
                           chaosHero ? 'opacity-0 scale-90 pointer-events-none' : 'opacity-100 scale-100 animate-molt-float'
                         )}
                       />
                       <img
                         src="/assets/naiwa-chaos.png"
-                        alt="Molt-UI 3D Mascot Laughing"
+                        alt="Molt-UI 3D Mascot Pupil Earthquake"
                         className={cn(
-                          'absolute inset-0 w-full h-full object-contain transition-all duration-200 group-hover:scale-105 drop-shadow-[0_16px_24px_rgba(170,115,15,0.25)]',
+                          'absolute inset-0 w-full h-full object-contain transition-all duration-200 group-hover:scale-105 drop-shadow-[0_16px_24px_rgba(120,78,16,0.28)]',
                           chaosHero ? 'opacity-100 scale-100 animate-molt-wiggle' : 'opacity-0 scale-90 pointer-events-none'
                         )}
                       />
@@ -564,13 +658,15 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setChaosHero((c) => !c)}
-                      className="mt-3 w-full py-2.5 px-4 rounded-2xl bg-white/90 border border-[#EED394] text-xs font-bold text-[#5C4014] cursor-pointer hover:bg-white shadow-sm transition-all"
+                      className="mt-2 bg-transparent border-0 p-0 cursor-pointer hover:scale-[1.02] active:scale-95 transition-transform focus:outline-none"
                     >
-                      {chaosHero
-                        ? '「◉_o 死鱼眼瞳孔地震已触发！」（点我恢复呆立）'
-                        : '「双手捧着大白肚皮面无表情看你...」（点我触发瞳孔地震）'}
+                      <NaiwaBodyButtonFrame variant={chaosHero ? 'danger' : 'secondary'} size="sm">
+                        {chaosHero
+                          ? '◉_o 瞳孔地震已触发（点我恢复呆立）'
+                          : '双手捧肚面无表情看你（点我瞳孔地震）'}
+                      </NaiwaBodyButtonFrame>
                     </button>
-                  </div>
+                  </NaiwaBellyBoxFrame>
                 )}
 
                 {isY2K && (
@@ -635,7 +731,7 @@ export default function App() {
               <div
                 className={cn(
                   'relative overflow-visible hover:z-20 focus-within:z-30 md:col-span-3 lg:col-span-4 p-6 flex flex-col justify-between min-h-[270px]',
-                  isNaiwa && 'rounded-[28px] bg-[#FFFDF9] border border-[#EFE0B8] shadow-[0_10px_30px_-10px_rgba(195,140,25,0.18)]',
+                  isNaiwa && 'rounded-[24px] bg-[#FAF2DF] border-[5px] border-[#DF9E1E] shadow-[inset_0_3px_8px_rgba(125,82,14,0.18),0_12px_26px_-8px_rgba(115,76,18,0.24)]',
                   isY2K && 'rounded-[3px] bg-[#080D21] border border-[#1E2F66]',
                   isSlop && 'rounded-2xl bg-white border border-slate-200'
                 )}
@@ -668,7 +764,7 @@ export default function App() {
               <div
                 className={cn(
                   'relative overflow-visible hover:z-20 focus-within:z-30 md:col-span-3 lg:col-span-4 p-6 flex flex-col justify-between min-h-[270px]',
-                  isNaiwa && 'rounded-[28px] bg-[#FFFDF9] border border-[#EFE0B8] shadow-[0_10px_30px_-10px_rgba(195,140,25,0.18)]',
+                  isNaiwa && 'rounded-[24px] bg-[#FAF2DF] border-[5px] border-[#DF9E1E] shadow-[inset_0_3px_8px_rgba(125,82,14,0.18),0_12px_26px_-8px_rgba(115,76,18,0.24)]',
                   isY2K && 'rounded-[3px] bg-[#080D21] border border-[#1E2F66]',
                   isSlop && 'rounded-2xl bg-white border border-slate-200'
                 )}
@@ -694,7 +790,7 @@ export default function App() {
               <div
                 className={cn(
                   'relative overflow-visible hover:z-20 focus-within:z-30 md:col-span-6 lg:col-span-4 p-6 flex flex-col justify-between min-h-[270px]',
-                  isNaiwa && 'rounded-[28px] bg-[#FFFDF9] border border-[#EFE0B8] shadow-[0_10px_30px_-10px_rgba(195,140,25,0.18)]',
+                  isNaiwa && 'rounded-[24px] bg-[#FAF2DF] border-[5px] border-[#DF9E1E] shadow-[inset_0_3px_8px_rgba(125,82,14,0.18),0_12px_26px_-8px_rgba(115,76,18,0.24)]',
                   isY2K && 'rounded-[3px] bg-[#080D21] border border-[#1E2F66]',
                   isSlop && 'rounded-2xl bg-white border border-slate-200'
                 )}
@@ -712,7 +808,7 @@ export default function App() {
               <div
                 className={cn(
                   'relative overflow-visible hover:z-20 focus-within:z-30 md:col-span-6 lg:col-span-7 p-6 flex flex-col justify-between',
-                  isNaiwa && 'rounded-[28px] bg-[#FFFDF9] border border-[#EFE0B8] shadow-[0_10px_30px_-10px_rgba(195,140,25,0.18)]',
+                  isNaiwa && 'rounded-[24px] bg-[#FAF2DF] border-[5px] border-[#DF9E1E] shadow-[inset_0_3px_8px_rgba(125,82,14,0.18),0_12px_26px_-8px_rgba(115,76,18,0.24)]',
                   isY2K && 'rounded-[3px] bg-[#080D21] border border-[#1E2F66]',
                   isSlop && 'rounded-2xl bg-white border border-slate-200'
                 )}
@@ -736,7 +832,7 @@ export default function App() {
               <div
                 className={cn(
                   'relative overflow-visible hover:z-20 focus-within:z-30 md:col-span-6 lg:col-span-5 p-6 flex flex-col justify-between gap-4',
-                  isNaiwa && 'rounded-[28px] bg-[#FFFDF9] border border-[#EFE0B8] shadow-[0_10px_30px_-10px_rgba(195,140,25,0.18)]',
+                  isNaiwa && 'rounded-[24px] bg-[#FAF2DF] border-[5px] border-[#DF9E1E] shadow-[inset_0_3px_8px_rgba(125,82,14,0.18),0_12px_26px_-8px_rgba(115,76,18,0.24)]',
                   isY2K && 'rounded-[3px] bg-[#080D21] border border-[#1E2F66]',
                   isSlop && 'rounded-2xl bg-white border border-slate-200'
                 )}
@@ -762,7 +858,7 @@ export default function App() {
               <div
                 className={cn(
                   'relative overflow-visible hover:z-20 focus-within:z-30 md:col-span-6 lg:col-span-4 p-6 flex flex-col justify-between gap-3',
-                  isNaiwa && 'rounded-[28px] bg-[#FFFDF9] border border-[#EFE0B8] shadow-[0_10px_30px_-10px_rgba(195,140,25,0.18)]',
+                  isNaiwa && 'rounded-[24px] bg-[#FAF2DF] border-[5px] border-[#DF9E1E] shadow-[inset_0_3px_8px_rgba(125,82,14,0.18),0_12px_26px_-8px_rgba(115,76,18,0.24)]',
                   isY2K && 'rounded-[3px] bg-[#080D21] border border-[#1E2F66]',
                   isSlop && 'rounded-2xl bg-white border border-slate-200'
                 )}
@@ -781,7 +877,7 @@ export default function App() {
               <div
                 className={cn(
                   'relative overflow-visible hover:z-20 focus-within:z-30 md:col-span-6 lg:col-span-4 p-6 flex flex-col justify-between gap-3',
-                  isNaiwa && 'rounded-[28px] bg-[#FFFDF9] border border-[#EFE0B8] shadow-[0_10px_30px_-10px_rgba(195,140,25,0.18)]',
+                  isNaiwa && 'rounded-[24px] bg-[#FAF2DF] border-[5px] border-[#DF9E1E] shadow-[inset_0_3px_8px_rgba(125,82,14,0.18),0_12px_26px_-8px_rgba(115,76,18,0.24)]',
                   isY2K && 'rounded-[3px] bg-[#080D21] border border-[#1E2F66]',
                   isSlop && 'rounded-2xl bg-white border border-slate-200'
                 )}
@@ -800,7 +896,7 @@ export default function App() {
               <div
                 className={cn(
                   'relative overflow-visible hover:z-20 focus-within:z-30 md:col-span-6 lg:col-span-4 p-6 flex flex-col justify-between gap-3',
-                  isNaiwa && 'rounded-[28px] bg-[#FFFDF9] border border-[#EFE0B8] shadow-[0_10px_30px_-10px_rgba(195,140,25,0.18)]',
+                  isNaiwa && 'rounded-[24px] bg-[#FAF2DF] border-[5px] border-[#DF9E1E] shadow-[inset_0_3px_8px_rgba(125,82,14,0.18),0_12px_26px_-8px_rgba(115,76,18,0.24)]',
                   isY2K && 'rounded-[3px] bg-[#080D21] border border-[#1E2F66]',
                   isSlop && 'rounded-2xl bg-white border border-slate-200'
                 )}

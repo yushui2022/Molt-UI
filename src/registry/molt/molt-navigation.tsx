@@ -426,7 +426,7 @@ export function MoltAccordion({
           src="/assets/ui-card-torso-bottom.png"
           alt=""
           aria-hidden="true"
-          className="w-48 h-auto block -mt-1 pointer-events-none drop-shadow-sm"
+          className="w-[92%] max-h-14 object-fill block -mt-1 pointer-events-none drop-shadow-sm"
         />
       </div>
     );
