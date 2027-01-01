@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html[data-molt-skin="y2k"] {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Custom CRT subtle scanline overlay for Y2K mode (explicit dark cyber navy background-color!) */
+.y2k-scanlines {
+  background-color: #050816;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(0, 240, 255, 0.14) 0px, transparent 45%),
+    radial-gradient(at 85% 18%, rgba(255, 42, 133, 0.14) 0px, transparent 45%),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0) 50%,
+      rgba(0, 240, 255, 0.035) 50%,
+      rgba(0, 240, 255, 0.035)
+    );
+  background-size: 100% 100%, 100% 100%, 100% 4px;
+}
+
+/* Authentic Naiwa warm milky custard & soft sage ambient backdrop (NO harsh comic dots/lines) */
+.naiwa-ambient {
+  background-color: #FFFBF0;
+  background-image:
+    radial-gradient(at 12% 15%, rgba(255, 206, 68, 0.24) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(132, 204, 158, 0.20) 0px, transparent 45%),
+    radial-gradient(at 50% 85%, rgba(255, 184, 28, 0.16) 0px, transparent 55%);
+}
