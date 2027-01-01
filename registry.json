@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "molt-ui",
+  "homepage": "https://github.com/yushui2022/Molt-UI",
+  "items": [
+    {
+      "name": "molt-all",
+      "type": "registry:ui",
+      "title": "Molt-UI Complete 178-Component Body-Built 3D Naiwa & Y2K Suite",
+      "description": "Complete 178-component 3D soft-clay body-built Naiwa & Y2K UI component system across all anatomical and functional domains.",
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+      "files": [
+        { "path": "src/registry/molt/theme.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/sfx.ts", "type": "registry:ui" },
+        { "path": "src/registry/molt/naiwa-frames.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-eyes.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-button.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-card.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-switch.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-progress.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-input.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-badge.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-toast.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-marquee.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-tabs.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-actions.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-navigation.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-forms.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-overlays.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-feedback.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-data.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-media.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-naiwa-specials.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-naiwa-primitives.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-naiwa-abstract.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-naiwa-abstract-v2.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-naiwa-head.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-naiwa-eyeballs.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-naiwa-torso.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-naiwa-limbs.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-naiwa-acrobat.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/molt-naiwa-posterior.tsx", "type": "registry:ui" },
+        { "path": "src/registry/molt/index.ts", "type": "registry:ui" }
+      ]
+    }
+  ]
+}
