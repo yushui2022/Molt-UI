@@ -23,6 +23,7 @@ import {
   NaiwaBellyRollsAccordion,
   NaiwaBellyZipperDisclosure,
   NaiwaBlownBubbleChat,
+  NaiwaBodyButtonFrame,
   NaiwaButtBongoPad,
   NaiwaButtCheekSegmented,
   NaiwaButtCloseButton,
@@ -153,6 +154,27 @@ export function AppTemplates() {
         <div className="flex flex-wrap gap-2">
           {BLOCK_TABS.map((b) => {
             const on = tpl === b.id;
+            if (isNaiwa) {
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => {
+                    setTpl(b.id);
+                    setViewMode('preview');
+                  }}
+                  className={cn(
+                    'bg-transparent border-0 p-0 cursor-pointer transition-transform focus:outline-none',
+                    on ? '-translate-y-0.5 scale-[1.02]' : 'opacity-85 hover:opacity-100'
+                  )}
+                >
+                  <NaiwaBodyButtonFrame variant={on ? 'primary' : 'secondary'} size="sm">
+                    {b.icon}
+                    <span>{b.label}</span>
+                  </NaiwaBodyButtonFrame>
+                </button>
+              );
+            }
             return (
               <button
                 key={b.id}
@@ -163,10 +185,6 @@ export function AppTemplates() {
                 }}
                 className={cn(
                   'inline-flex items-center gap-2 px-4 py-2 text-xs font-bold cursor-pointer transition-all',
-                  isNaiwa &&
-                    (on
-                      ? 'rounded-full bg-gradient-to-b from-[#FFE57F] via-[#FFC928] to-[#FFA800] text-[#4A3208] shadow-[0_4px_12px_rgba(240,155,10,0.32)]'
-                      : 'rounded-full bg-white border border-[#EAD096] text-[#6E5023] hover:bg-[#FFF5D4]'),
                   isY2K &&
                     (on
                       ? 'rounded-[2px] bg-[#00F0FF] text-black font-mono shadow-[0_0_12px_#00F0FF]'

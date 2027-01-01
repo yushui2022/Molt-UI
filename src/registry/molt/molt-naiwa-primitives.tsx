@@ -3,7 +3,7 @@ import { Check, ChevronRight, Search, Sparkles, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { type MoltSkin, useMoltSkin } from './theme';
 import { playMoltSfx } from './sfx';
-import { NaiwaBodyButtonFrame } from './naiwa-frames';
+import { NaiwaBellyBoxFrame, NaiwaBodyButtonFrame, type NaiwaBodyButtonVariant } from './naiwa-frames';
 
 /* ============================================================================
  * Shared 3D Soft-Clay Naiwa Micro-Tokens
@@ -181,78 +181,85 @@ export function NaiwaDynamicCapsule({
     );
   }
 
+  if (skin === 'naiwa') {
+    if (!expanded) {
+      return (
+        <button
+          type="button"
+          onClick={() => {
+            playMoltSfx('duang', skin);
+            setExpanded(true);
+          }}
+          className={cn(
+            'bg-transparent border-0 p-0 cursor-pointer select-none hover:-translate-y-0.5 transition-transform focus:outline-none',
+            className
+          )}
+          title="点击展开 3D 奶娃肉身灵动胶囊"
+        >
+          <NaiwaBodyButtonFrame variant="primary" size="md">
+            <span>{collapsedText}</span>
+            <span className="w-2 h-2 rounded-full bg-[#4E3922]" />
+          </NaiwaBodyButtonFrame>
+        </button>
+      );
+    }
+
+    return (
+      <div
+        onClick={() => {
+          playMoltSfx('pop', skin);
+          setExpanded(false);
+        }}
+        className={cn('w-full max-w-md cursor-pointer select-none animate-molt-pop', className)}
+      >
+        <NaiwaBellyBoxFrame showHead showFeet bellyClassName="p-3 space-y-2">
+          <div className="text-xs sm:text-sm font-black text-[#3D290C]">{expandedTitle}</div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-[#7A5C32]">{expandedSub}</span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                playMoltSfx('laugh', skin);
+                onAction?.();
+                setExpanded(false);
+              }}
+              className="bg-transparent border-0 p-0 cursor-pointer shrink-0"
+            >
+              <NaiwaBodyButtonFrame variant="accent" size="xs">
+                {actionLabel}
+              </NaiwaBodyButtonFrame>
+            </button>
+          </div>
+        </NaiwaBellyBoxFrame>
+      </div>
+    );
+  }
+
   return (
     <div
-      onClick={() => {
-        playMoltSfx(expanded ? 'pop' : 'duang', skin);
-        setExpanded((e) => !e);
-      }}
+      onClick={() => setExpanded((e) => !e)}
       className={cn(
-        'relative inline-flex flex-col cursor-pointer select-none transition-all duration-200',
-        skin === 'naiwa'
-          ? cn(
-              'bg-gradient-to-b from-[#FFE680] via-[#FFCA2C] to-[#F5A800] text-[#4A3208] border border-[#FFD966]',
-              'shadow-[0_8px_22px_-4px_rgba(235,155,10,0.38),inset_0_2px_2px_rgba(255,255,255,0.9)]',
-              expanded
-                ? 'rounded-[28px] p-3.5 w-full max-w-md'
-                : 'rounded-full p-1.5 pr-4 hover:-translate-y-0.5'
-            )
-          : cn(
-              'bg-slate-900 text-white',
-              expanded ? 'rounded-2xl p-3.5 w-full max-w-md' : 'rounded-full px-3.5 py-1.5'
-            ),
+        'relative inline-flex flex-col cursor-pointer select-none transition-all duration-200 bg-slate-900 text-white',
+        expanded ? 'rounded-2xl p-3.5 w-full max-w-md' : 'rounded-full px-3.5 py-1.5',
         className
       )}
-      title="点击展开/收起奶娃灵动胶囊"
     >
       <div className="flex items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <Naiwa3DToken mood={expanded ? 'laugh' : 'deadpan'} size={expanded ? 'md' : 'sm'} />
-          <span
-            className={cn(
-              'text-xs font-bold truncate',
-              skin === 'naiwa' &&
-                !expanded &&
-                'px-3 py-1 rounded-full bg-[#FFFDF7] text-[#4A3510] shadow-inner'
-            )}
-          >
-            {expanded ? expandedTitle : collapsedText}
-          </span>
-        </div>
-        <span
-          className={cn(
-            'w-2.5 h-2.5 rounded-full shrink-0',
-            skin === 'naiwa'
-              ? 'bg-[#3B9B6C] shadow-[0_0_0_3px_rgba(59,155,108,0.25)]'
-              : 'bg-emerald-400'
-          )}
-        />
+        <span className="text-xs font-bold truncate">{expanded ? expandedTitle : collapsedText}</span>
+        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" />
       </div>
-
       {expanded && (
-        <div
-          className={cn(
-            'mt-2.5 flex items-center justify-between gap-3 animate-molt-pop',
-            skin === 'naiwa'
-              ? 'px-3.5 py-2.5 rounded-2xl bg-[#FFFDF8] text-[#5C4014] shadow-inner'
-              : 'pt-2.5 border-t border-white/15'
-          )}
-        >
+        <div className="mt-2.5 pt-2.5 border-t border-white/15 flex items-center justify-between gap-3">
           <span className="text-xs opacity-85">{expandedSub}</span>
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              playMoltSfx('laugh', skin);
               onAction?.();
               setExpanded(false);
             }}
-            className={cn(
-              'shrink-0 px-3 py-1 rounded-full text-xs font-bold cursor-pointer transition-transform active:scale-95',
-              skin === 'naiwa'
-                ? 'bg-gradient-to-b from-[#7CD4A6] to-[#3B9B6C] text-white shadow-sm'
-                : 'bg-indigo-500 text-white'
-            )}
+            className="shrink-0 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500 text-white cursor-pointer"
           >
             {actionLabel}
           </button>
@@ -290,6 +297,32 @@ export function NaiwaFilterCapsules({
     <div className={cn('flex flex-wrap items-center gap-2', className)}>
       {items.map((it) => {
         const active = selectedIds.includes(it.id);
+        if (skin === 'naiwa') {
+          return (
+            <button
+              key={it.id}
+              type="button"
+              onClick={() => {
+                playMoltSfx('pop', skin);
+                onToggle(it.id);
+              }}
+              className={cn(
+                'bg-transparent border-0 p-0 cursor-pointer select-none transition-transform focus:outline-none',
+                active ? '-translate-y-0.5 scale-[1.03]' : 'opacity-85 hover:opacity-100'
+              )}
+            >
+              <NaiwaBodyButtonFrame variant={active ? 'primary' : 'secondary'} size="sm">
+                <span>{it.label}</span>
+                {typeof it.count === 'number' && (
+                  <span className="px-1.5 py-0.2 rounded bg-[#4E3922] text-[#FAF2DF] text-[10px]">
+                    {it.count}
+                  </span>
+                )}
+              </NaiwaBodyButtonFrame>
+            </button>
+          );
+        }
+
         return (
           <button
             key={it.id}
@@ -299,42 +332,26 @@ export function NaiwaFilterCapsules({
               onToggle(it.id);
             }}
             className={cn(
-              'group relative inline-flex items-center gap-2 pl-1.5 pr-3 py-1 text-xs font-bold cursor-pointer select-none transition-all duration-150',
-              skin === 'naiwa' &&
-                (active
-                  ? 'rounded-full bg-gradient-to-b from-[#FFE57F] via-[#FFC928] to-[#FFA800] text-[#4A3208] border border-[#F5BC22] shadow-[0_3.5px_0_0_#E08900,0_8px_16px_-4px_rgba(240,155,10,0.35),inset_0_1.5px_1px_rgba(255,255,255,0.85)] -translate-y-0.5'
-                  : 'rounded-full bg-[#FFFDF8] text-[#6E5023] border border-[#EAD096] shadow-[0_2px_0_0_#E5C883] hover:bg-[#FFF7DC]'),
+              'group relative inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold cursor-pointer select-none transition-all duration-150',
               skin === 'y2k' &&
                 cn(
-                  'rounded-full font-mono border px-3 py-1.5',
+                  'rounded-full font-mono border',
                   active
                     ? 'bg-gradient-to-b from-[#9BF8FF] via-[#00E5FF] to-[#0088FF] text-[#03101C] border-white shadow-[0_0_12px_#00F0FF]'
                     : 'bg-[#090F26] text-slate-300 border-[#283A75]'
                 ),
               skin === 'slop' &&
                 cn(
-                  'rounded-full border font-medium px-3 py-1.5',
+                  'rounded-full border font-medium',
                   active
                     ? 'bg-indigo-600 text-white border-indigo-600'
                     : 'bg-white text-slate-600 border-slate-200'
                 )
             )}
           >
-            {skin === 'naiwa' && <Naiwa3DToken size="sm" mood={active ? 'laugh' : 'deadpan'} />}
             <span>{it.label}</span>
             {typeof it.count === 'number' && (
-              <span
-                className={cn(
-                  'px-1.5 py-0.2 rounded-full text-[10px]',
-                  skin === 'naiwa'
-                    ? active
-                      ? 'bg-[#FFFDF7] text-[#5C3D08]'
-                      : 'bg-[#FAF0D7] text-[#8C6D3F]'
-                    : 'bg-black/20'
-                )}
-              >
-                {it.count}
-              </span>
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-black/20">{it.count}</span>
             )}
           </button>
         );
@@ -490,24 +507,19 @@ export function NaiwaStatusCapsule({
     );
   }
 
-  const pillStyles = {
-    idle: 'from-[#FFFDF8] to-[#FAF0D4] border-[#E8CE8E] text-[#5C4014]',
-    thinking: 'from-[#FFF7D6] to-[#FFE79E] border-[#F0C85B] text-[#5C3D08]',
-    success: 'from-[#E8F9EF] to-[#D0F1DF] border-[#9AD8B5] text-[#1B5E3A]',
-    warning: 'from-[#FFF1D6] to-[#FFDF9E] border-[#F2B84B] text-[#6E3F06]',
-    error: 'from-[#FFECE8] to-[#FFD5CC] border-[#F5A89A] text-[#7D2216]',
-  }[status];
+  const variantByStatus: Record<typeof status, NaiwaBodyButtonVariant> = {
+    idle: 'secondary',
+    thinking: 'primary',
+    success: 'accent',
+    warning: 'primary',
+    error: 'danger',
+  };
 
   return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full bg-gradient-to-b border text-xs font-bold shadow-[0_3px_8px_rgba(185,135,25,0.12),inset_0_1px_0_#FFF] select-none',
-        pillStyles,
-        className
-      )}
-    >
-      <Naiwa3DToken size="sm" mood={moodMap[status]} />
-      <span>{label}</span>
+    <span className={cn('inline-flex items-center select-none', className)}>
+      <NaiwaBodyButtonFrame variant={variantByStatus[status]} size="xs">
+        <span>{label}</span>
+      </NaiwaBodyButtonFrame>
     </span>
   );
 }
@@ -620,55 +632,69 @@ export function NaiwaSplitButton({
 
   return (
     <div ref={ref} className={cn('relative inline-flex', open && 'z-40', className)}>
-      <div
-        className={cn(
-          'inline-flex items-stretch overflow-hidden transition-all',
-          skin === 'naiwa' &&
-            'rounded-full bg-gradient-to-b from-[#FFE680] via-[#FFC928] to-[#FFA800] border border-[#F5BF2B] shadow-[0_4px_0_0_#E08900,inset_0_1.5px_1px_rgba(255,255,255,0.85)]',
-          skin === 'y2k' &&
-            'rounded-[2px] border-2 border-t-white border-l-white border-r-[#334155] border-b-[#0F172A] bg-gradient-to-b from-white via-[#CBD5E1] to-[#94A3B8] font-mono',
-          skin === 'slop' && 'rounded-lg bg-indigo-600 text-white shadow-sm'
-        )}
-      >
-        <button
-          type="button"
-          onClick={() => {
-            playMoltSfx('duang', skin);
-            onPrimaryClick?.();
-          }}
-          className={cn(
-            'inline-flex items-center gap-2 pl-2 pr-3.5 py-1.5 text-xs font-black cursor-pointer transition-colors',
-            skin === 'naiwa' && 'text-[#4A3208] hover:bg-white/20 active:bg-black/5',
-            skin === 'y2k' && 'px-3.5 py-2 text-[#0F172A] uppercase hover:bg-white/40',
-            skin === 'slop' && 'px-3.5 py-2 font-medium hover:bg-indigo-700'
-          )}
-        >
-          {skin === 'naiwa' && <Naiwa3DToken size="sm" mood={open ? 'laugh' : 'deadpan'} />}
-          <span>{label}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            playMoltSfx('pop', skin);
-            setOpen((o) => !o);
-          }}
-          className={cn(
-            'px-3 flex items-center justify-center cursor-pointer transition-all border-l',
-            skin === 'naiwa' &&
-              'border-[#E59800]/40 bg-gradient-to-r from-[#75583B] to-[#523C26] text-[#FFF7E0] hover:brightness-110',
-            skin === 'y2k' && 'border-slate-500 bg-[#0C132E] text-[#00F0FF]',
-            skin === 'slop' && 'border-indigo-500 hover:bg-indigo-700'
-          )}
-          title="展开更多子动作"
-        >
-          <span
-            className={cn('text-[10px] transition-transform duration-200', open && 'rotate-180')}
+      {skin === 'naiwa' ? (
+        <div className="inline-flex items-center gap-0.5">
+          <button
+            type="button"
+            onClick={() => {
+              playMoltSfx('duang', skin);
+              onPrimaryClick?.();
+            }}
+            className="bg-transparent border-0 p-0 cursor-pointer hover:-translate-y-0.5 active:scale-95 transition-transform focus:outline-none"
           >
-            ▼
-          </span>
-        </button>
-      </div>
+            <NaiwaBodyButtonFrame variant="primary" size="sm">
+              <span>{label}</span>
+            </NaiwaBodyButtonFrame>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              playMoltSfx('jaw', skin);
+              setOpen((o) => !o);
+            }}
+            className="bg-transparent border-0 p-0 cursor-pointer hover:-translate-y-0.5 active:scale-95 transition-transform focus:outline-none -ml-2"
+            title="展开更多子动作"
+          >
+            <NaiwaBodyButtonFrame variant="secondary" size="sm">
+              <span className={cn('text-[10px] transition-transform duration-200', open && 'rotate-180')}>
+                ▼
+              </span>
+            </NaiwaBodyButtonFrame>
+          </button>
+        </div>
+      ) : (
+        <div
+          className={cn(
+            'inline-flex items-stretch overflow-hidden transition-all',
+            skin === 'y2k' &&
+              'rounded-[2px] border-2 border-t-white border-l-white border-r-[#334155] border-b-[#0F172A] bg-gradient-to-b from-white via-[#CBD5E1] to-[#94A3B8] font-mono',
+            skin === 'slop' && 'rounded-lg bg-indigo-600 text-white shadow-sm'
+          )}
+        >
+          <button
+            type="button"
+            onClick={() => onPrimaryClick?.()}
+            className={cn(
+              'inline-flex items-center gap-2 px-3.5 py-2 text-xs font-black cursor-pointer transition-colors',
+              skin === 'y2k' && 'text-[#0F172A] uppercase hover:bg-white/40',
+              skin === 'slop' && 'font-medium hover:bg-indigo-700'
+            )}
+          >
+            <span>{label}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className={cn(
+              'px-3 flex items-center justify-center cursor-pointer transition-all border-l',
+              skin === 'y2k' && 'border-slate-500 bg-[#0C132E] text-[#00F0FF]',
+              skin === 'slop' && 'border-indigo-500 hover:bg-indigo-700'
+            )}
+          >
+            <span className={cn('text-[10px] transition-transform duration-200', open && 'rotate-180')}>▼</span>
+          </button>
+        </div>
+      )}
 
       {open && (
         <div
@@ -718,8 +744,8 @@ export function NaiwaTogglePillButton({
   skin: skinOverride,
   active,
   onToggle,
-  inactiveLabel = '点击唤醒奶娃加持',
-  activeLabel = '哈哈哈哈奶娃加持中！',
+  inactiveLabel = '点击唤醒奶娃肉身加持',
+  activeLabel = '◉_o 奶娃肉身加持中！',
   className,
 }: {
   skin?: MoltSkin;
@@ -731,6 +757,27 @@ export function NaiwaTogglePillButton({
 }) {
   const skin = useMoltSkin(skinOverride);
 
+  if (skin === 'naiwa') {
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          playMoltSfx(active ? 'pop' : 'laugh', skin);
+          onToggle(!active);
+        }}
+        className={cn(
+          'bg-transparent border-0 p-0 cursor-pointer select-none transition-transform duration-150 focus:outline-none',
+          active ? '-translate-y-0.5 scale-[1.03]' : 'opacity-90 hover:opacity-100',
+          className
+        )}
+      >
+        <NaiwaBodyButtonFrame variant={active ? 'primary' : 'secondary'} size="sm">
+          <span>{active ? activeLabel : inactiveLabel}</span>
+        </NaiwaBodyButtonFrame>
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"
@@ -739,21 +786,17 @@ export function NaiwaTogglePillButton({
         onToggle(!active);
       }}
       className={cn(
-        'inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 text-xs font-black cursor-pointer select-none transition-all duration-200',
-        skin === 'naiwa' &&
-          (active
-            ? 'rounded-full bg-gradient-to-b from-[#FFE680] via-[#FFC928] to-[#FFA800] text-[#4A3208] border border-[#F5BC22] shadow-[0_4px_0_0_#E08900,0_10px_20px_-4px_rgba(245,158,11,0.4)] -translate-y-0.5'
-            : 'rounded-full bg-[#FFFDF8] text-[#6E5023] border border-[#EAD096] shadow-[0_3px_0_0_#DEC089] hover:bg-[#FFF7DC]'),
+        'inline-flex items-center gap-2.5 px-4 py-2 text-xs font-black cursor-pointer select-none transition-all duration-200',
         skin === 'y2k' &&
           cn(
-            'rounded-full font-mono border px-4 py-2',
+            'rounded-full font-mono border',
             active
               ? 'bg-[#00F0FF] text-black border-white shadow-[0_0_16px_#00F0FF]'
               : 'bg-[#090F26] text-slate-300 border-[#283A75]'
           ),
         skin === 'slop' &&
           cn(
-            'rounded-lg border px-4 py-2 font-medium',
+            'rounded-lg border font-medium',
             active
               ? 'bg-indigo-600 text-white border-indigo-600'
               : 'bg-white text-slate-700 border-slate-200'
@@ -761,7 +804,6 @@ export function NaiwaTogglePillButton({
         className
       )}
     >
-      {skin === 'naiwa' && <Naiwa3DToken size="md" mood={active ? 'laugh' : 'deadpan'} />}
       <span>{active ? activeLabel : inactiveLabel}</span>
     </button>
   );
@@ -783,16 +825,33 @@ export function NaiwaFloatingActionPill({
 }) {
   const skin = useMoltSkin(skinOverride);
 
-  return (
-    <div className={cn('relative inline-flex pt-5 group', className)}>
-      {skin === 'naiwa' && (
+  if (skin === 'naiwa') {
+    return (
+      <div className={cn('relative inline-flex pt-6 group', className)}>
         <img
           src="/assets/naiwa-peek.png"
           alt="Peeking FAB"
-          className="pointer-events-none select-none absolute -top-0.5 left-4 w-11 h-9 object-contain z-20 drop-shadow-[0_2px_4px_rgba(140,95,10,0.25)] transition-transform duration-200 group-hover:-translate-y-0.5"
+          className="pointer-events-none select-none absolute top-0 left-1/2 -translate-x-1/2 w-11 h-9 object-contain z-20 drop-shadow-[0_2px_4px_rgba(120,78,16,0.28)] transition-transform duration-200 group-hover:-translate-y-0.5"
         />
-      )}
+        <button
+          type="button"
+          onClick={() => {
+            playMoltSfx('duang', skin);
+            onClick?.();
+          }}
+          className="relative z-10 bg-transparent border-0 p-0 cursor-pointer hover:-translate-y-0.5 active:translate-y-0.5 transition-transform focus:outline-none"
+        >
+          <NaiwaBodyButtonFrame variant="secondary" size="sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#B45309]" />
+            <span>{label}</span>
+          </NaiwaBodyButtonFrame>
+        </button>
+      </div>
+    );
+  }
 
+  return (
+    <div className={cn('relative inline-flex group', className)}>
       <button
         type="button"
         onClick={() => {
@@ -800,15 +859,13 @@ export function NaiwaFloatingActionPill({
           onClick?.();
         }}
         className={cn(
-          'relative z-10 inline-flex items-center gap-2 pl-14 pr-5 py-2.5 text-xs font-black cursor-pointer transition-all duration-150',
-          skin === 'naiwa' &&
-            'rounded-full bg-gradient-to-b from-[#FFFDF9] via-[#FFF6DC] to-[#FFE7A3] text-[#4A3208] border border-[#ECCB74] shadow-[0_5px_0_0_#DEC078,0_12px_24px_-6px_rgba(215,150,20,0.3)] hover:-translate-y-0.5 active:translate-y-1 active:shadow-none',
+          'relative z-10 inline-flex items-center gap-2 px-5 py-2.5 text-xs font-black cursor-pointer transition-all duration-150',
           skin === 'y2k' &&
-            'pl-5 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#FF2A85] text-black font-mono border border-white shadow-[0_0_16px_rgba(0,240,255,0.6)]',
-          skin === 'slop' && 'pl-5 rounded-full bg-indigo-600 text-white font-medium shadow'
+            'rounded-full bg-gradient-to-r from-[#00F0FF] to-[#FF2A85] text-black font-mono border border-white shadow-[0_0_16px_rgba(0,240,255,0.6)]',
+          skin === 'slop' && 'rounded-full bg-indigo-600 text-white font-medium shadow'
         )}
       >
-        <Sparkles className="w-3.5 h-3.5 text-[#E08900]" />
+        <Sparkles className="w-3.5 h-3.5" />
         <span>{label}</span>
       </button>
     </div>
