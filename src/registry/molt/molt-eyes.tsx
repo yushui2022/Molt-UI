@@ -108,9 +108,9 @@ export function MoltEyes({
     );
   }
 
-  // Authentic 3D Soft-Clay Naiwa Head Pill:
-  // Warm golden 3D capsule, flush sage-green-rimmed eyes (squinting into ^ ^ arcs when belly-laughing!), zero black borders
-  const isLaughing = mood === 'chaos' || laughing;
+  // Authentic 3D Soft-Clay Pure Naiwa Head Pill:
+  // Matte golden 3D capsule, solid matte sage-green spherical eyeballs (zero white sclera, zero anime sparkle, zero Nailong ^ ^ belly-laugh!)
+  const isShocked = mood === 'chaos' || laughing;
 
   return (
     <div
@@ -124,57 +124,48 @@ export function MoltEyes({
         'bg-gradient-to-b from-[#FFE37A] via-[#FFC933] to-[#F5A800]',
         'shadow-[inset_0_2px_3px_rgba(255,255,255,0.8),inset_0_-3px_5px_rgba(180,105,0,0.28),0_4px_10px_rgba(235,155,0,0.25)]',
         cfg.head,
-        isLaughing && 'animate-molt-wiggle',
+        isShocked && 'animate-molt-wiggle',
         className
       )}
-      title="戳一下触发捧腹狂笑 (^▽^)"
+      title="戳一下触发死鱼眼瞳孔地震 (◉_o)"
     >
       <div className={cn('inline-flex items-center', cfg.gap)}>
-        {[0, 1].map((idx) =>
-          isLaughing ? (
-            /* Iconic squinted happy crescent eyes (^ ^) during belly-laugh */
+        {[0, 1].map((idx) => (
+          /* Pure matte sage-green spherical eyeball + simple matte charcoal dot pupil (ZERO white catchlight, ZERO ^ ^ squint) */
+          <div
+            key={idx}
+            className={cn(
+              'relative rounded-full bg-gradient-to-b from-[#AECE9D] to-[#7DAE68] flex items-center justify-center overflow-hidden',
+              'shadow-[inset_0_1.5px_3px_rgba(45,85,40,0.45),0_1px_2px_rgba(255,255,255,0.55)] transition-transform duration-150',
+              cfg.eye,
+              blinking && 'scale-y-[0.12]',
+              isShocked && (idx === 0 ? 'scale-125' : 'scale-75')
+            )}
+          >
+            {mood === 'unimpressed' && !isShocked && (
+              <div className="absolute inset-x-0 top-0 h-[38%] bg-[#FFC933] border-b border-[#B87D14]/40 z-20" />
+            )}
             <div
-              key={idx}
-              className={cn('flex items-center justify-center', cfg.eye)}
-            >
-              <span className="block w-full h-[55%] rounded-t-full border-t-[3px] border-[#4A3510]" />
-            </div>
-          ) : (
-            /* Authentic sage-jade iris ring + deep warm charcoal pupil, soft 3D socket, NO black comic outline */
-            <div
-              key={idx}
+              style={{
+                transform: isShocked
+                  ? `translate(${idx === 0 ? 3 : -3}px, ${idx === 0 ? -1 : 1}px)`
+                  : `translate(${offset.x}px, ${offset.y}px)`,
+              }}
               className={cn(
-                'relative rounded-full bg-gradient-to-b from-[#B4D8A4] to-[#7CB368] flex items-center justify-center overflow-hidden',
-                'shadow-[inset_0_1px_3px_rgba(45,85,40,0.45),0_1px_2px_rgba(255,255,255,0.65)] transition-transform duration-150',
-                cfg.eye,
-                blinking && 'scale-y-[0.12]'
+                'relative rounded-full bg-[#1C1612] transition-transform duration-75',
+                cfg.pupil,
+                isShocked && (idx === 0 ? 'scale-75' : 'scale-110')
               )}
-            >
-              {mood === 'unimpressed' && (
-                <div className="absolute inset-x-0 top-0 h-[38%] bg-[#FFC933] border-b border-[#B87D14]/40 z-20" />
-              )}
-              <div
-                style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
-                className={cn(
-                  'relative rounded-full bg-gradient-to-b from-[#3A2E25] to-[#1F1712] transition-transform duration-75',
-                  cfg.pupil
-                )}
-              >
-                <span className="absolute top-[16%] left-[20%] w-[32%] h-[32%] rounded-full bg-white/95" />
-              </div>
-            </div>
-          )
-        )}
+            />
+          </div>
+        ))}
       </div>
 
       {showMouth && (
         <div className="mt-1.5 flex items-center justify-center">
-          {isLaughing ? (
-            /* Iconic wide-open belly-laugh mouth with white upper teeth row */
-            <div className="w-7 h-4 rounded-b-xl rounded-t-sm bg-[#4A1C17] overflow-hidden flex flex-col justify-between items-center shadow-inner">
-              <div className="w-5 h-1 bg-white rounded-b-sm" />
-              <div className="w-4 h-1.5 bg-[#E06D6D] rounded-t-full" />
-            </div>
+          {isShocked ? (
+            /* Uncanny deadpan tiny round 'o' mouth */
+            <div className="w-2.5 h-2.5 rounded-full bg-[#3E2414] shadow-inner" />
           ) : (
             /* Subtle thin warm-brown deadpan line mouth */
             <div className="w-5 h-[2px] bg-[#6E4F1D]/85 rounded-full" />

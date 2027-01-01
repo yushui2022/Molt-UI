@@ -388,7 +388,7 @@ export function AppTemplates() {
                           options={[
                             { value: 'architect', label: '首席揉肚架构师', sub: '掌管 178 个跨宇宙组件' },
                             { value: 'browser', label: '指纹内核炼丹师', sub: 'Patched Chromium 159' },
-                            { value: 'goose', label: '资深仰头鹅叫导师', sub: '精神状态遥遥领先' },
+                            { value: 'goose', label: '资深死鱼眼定力导师', sub: '精神状态遥遥领先' },
                           ]}
                         />
                       </div>
@@ -413,14 +413,14 @@ export function AppTemplates() {
                         <NaiwaSplitLegsSwitch
                           checked={notifyOn}
                           onCheckedChange={setNotifyOn}
-                          label="有新 Star 时劈叉鹅叫提醒我"
+                          label="有新 Star 时死鱼眼一字马劈叉提醒我"
                         />
                       </div>
                       <div className="md:col-span-5 flex justify-center">
                         <NaiwaOwlKnob
                           value={volume}
                           onChange={setVolume}
-                          label="鹅叫提示音旋钮"
+                          label="脑电波提示音拧头旋钮"
                         />
                       </div>
                     </div>

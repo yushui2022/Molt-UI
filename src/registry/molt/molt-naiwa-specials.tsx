@@ -45,9 +45,9 @@ export function NaiwaCompanion({
       defaultSpeech: '扶一下圆框眼镜，这段逻辑我觉得还能再抢救一下...',
     },
     laughing: {
-      img: '/assets/naiwa-chaos.png?v=3',
-      tag: '仰头捂肚狂笑',
-      defaultSpeech: '哈哈哈哈哈这个 Bug 写得太有艺术感了！！',
+      img: '/assets/naiwa-chaos.png?v=5',
+      tag: '死鱼眼瞳孔地震',
+      defaultSpeech: '◉_o 看到这段祖传代码，我的两个豆绿眼珠正在异步震颤...',
     },
     crawling: {
       img: '/assets/naiwa-crawl.png?v=3',
@@ -181,7 +181,7 @@ export function NaiwaBellyDrum({
     playNaiwaSound(isCombo ? 'laugh' : 'duang', skin);
 
     const id = Date.now() + Math.random();
-    const label = isCombo ? `🔥 ${nextHits} 连击仰头狂笑！` : 'duang~ 软肚 +1';
+    const label = isCombo ? `🔥 ${nextHits} 连击瞳孔地震！` : 'duang~ 软肚 +1';
     setRipples((prev) => [...prev.slice(-3), { id, label }]);
     setTimeout(() => {
       setRipples((prev) => prev.filter((r) => r.id !== id));
@@ -240,7 +240,7 @@ export function NaiwaBellyDrum({
       </button>
 
       <div className="mt-2.5 text-[11px] font-bold opacity-80">
-        每满 5 连击触发一次仰头狂笑合成音
+        每满 5 连击触发一次灵魂震颤合成音
       </div>
     </div>
   );
@@ -534,7 +534,7 @@ export function NaiwaPeeker({
             skin === 'slop' && 'rounded bg-slate-800 text-white'
           )}
         >
-          {popped ? '哈哈哈哈被你发现了！！(^▽^)' : caption}
+          {popped ? '◉_o 被你逮到暗中观察了！！' : caption}
         </span>
         <img
           src={
@@ -576,7 +576,7 @@ const NAIWA_MOODS = [
   { id: 'confused', img: '/assets/ui-mutant-threeeye.png', face: '02', label: '三眼问号', sub: '需求没看明白' },
   { id: 'scholar', img: '/assets/naiwa-scholar.png', face: '03', label: '戴镜严谨', sub: '疯狂推导中' },
   { id: 'flat', img: '/assets/ui-pancake-idle.png', face: '04', label: '趴地摆烂', sub: '已老实求放过' },
-  { id: 'hilarious', img: '/assets/naiwa-chaos.png', face: '05', label: '捂肚鹅叫', sub: '精神状态起飞' },
+  { id: 'hilarious', img: '/assets/naiwa-chaos.png', face: '05', label: '瞳孔地震', sub: '灵魂原地出窍' },
 ];
 
 export function NaiwaMoodSelector({
@@ -657,7 +657,7 @@ export function NaiwaMoodSelector({
 export function NaiwaLaughMeter({
   skin: skinOverride,
   value = 82,
-  label = '今日捧腹鹅叫浓度',
+  label = '今日精神离体与瞳孔地震浓度',
   className,
 }: {
   skin?: MoltSkin;
@@ -671,12 +671,12 @@ export function NaiwaLaughMeter({
 
   const statusText =
     clamped < 30
-      ? '呆滞木鸡 (-_-)'
+      ? '呆滞木鸡 (—_—)'
       : clamped < 65
-      ? '憋笑发抖 (¬‿¬)'
+      ? '眼珠微颤 (⊙_☉)'
       : clamped < 90
-      ? '捂肚狂笑 (^▽^)'
-      : '鹅叫破防失控！！';
+      ? '瞳孔地震 (◉_o)'
+      : '灵魂原地出窍！！';
 
   // SVG Semicircle arc (radius 64, circumference half = pi * 64 ≈ 201)
   const arcLen = 201;
@@ -760,7 +760,7 @@ export function NaiwaLaughMeter({
 export function NaiwaStampCard({
   skin: skinOverride,
   memberName = 'Orlando Liu',
-  roleTitle = '首席揉肚架构师 · 捧腹大笑学院',
+  roleTitle = '首席揉肚架构师 · 死鱼眼抽象学院',
   serialNo = 'NW-2026-0001',
   className,
 }: {
@@ -1011,7 +1011,7 @@ export function NaiwaBellyCheck({
         <div>
           <div className="text-xs font-black">
             {unlocked
-              ? '核验通过：确认是有灵魂的快乐人类！(^▽^)'
+              ? '核验通过：确认是有抽象灵魂的真实人类！(◉_◉)'
               : `趣味灵魂核验：请连续戳 ${targetPokes} 下奶娃肚肚 (${count}/${targetPokes})`}
           </div>
           <div className="text-[10px] opacity-70">

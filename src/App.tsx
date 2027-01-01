@@ -567,8 +567,8 @@ export default function App() {
                       className="mt-3 w-full py-2.5 px-4 rounded-2xl bg-white/90 border border-[#EED394] text-xs font-bold text-[#5C4014] cursor-pointer hover:bg-white shadow-sm transition-all"
                     >
                       {chaosHero
-                        ? '「哈哈哈哈哈仰头鹅叫已启动！」（点我收起笑声）'
-                        : '「双手捧着大白肚皮静静看你...」（点我戳笑穴）'}
+                        ? '「◉_o 死鱼眼瞳孔地震已触发！」（点我恢复呆立）'
+                        : '「双手捧着大白肚皮面无表情看你...」（点我触发瞳孔地震）'}
                     </button>
                   </div>
                 )}
@@ -684,7 +684,7 @@ export default function App() {
                     options={[
                       { value: '1', label: '点我掰开大嘴（下巴掉到底）', sub: '带 3D 挖煤双手托脱臼下巴' },
                       { value: '2', label: '星野 AI 翻车原味基因', sub: '从嗓子眼里吐出的选项' },
-                      { value: '3', label: '仰头鹅叫精神攻击波' },
+                      { value: '3', label: '死鱼眼瞳孔地震脑电波' },
                     ]}
                   />
                 </div>

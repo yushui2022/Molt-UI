@@ -19,8 +19,8 @@ export const MOLT_SKINS: Record<MoltSkin, MoltSkinMeta> = {
     name: 'Naiwa 3D Soft-Clay',
     nameZh: '奶娃抽象 3D 软胶风',
     badge: '🍼 纯正奶娃 // DUANG~DUANG 大肚肚',
-    tagline: 'Bald golden pear-shaped 3D soft-clay gradients, milky-cream belly frames, coal-mining smoky-brown paws & deadpan-to-hysterical interactions.',
-    taglineZh: '纯正秃头蛋黄 3D 软胶材质、奶白大肚皮实体框、渐变挖煤手脚焦糖棕层次与死鱼眼 ↔ 仰头鹅叫抽象交互（零背刺、零纯黑硬边）。',
+    tagline: 'Bald bowling-pin 3D soft-clay gradients, milky-cream belly frames, coal-mining smoky-brown paws & uncanny deadpan body-built interactions.',
+    taglineZh: '纯正保龄球秃头蛋黄 3D 软胶材质、奶白大肚皮实体框、渐变挖煤手脚焦糖棕层次与豆绿死鱼眼瞳孔地震抽象交互（无尾巴、无吻部、无纯黑硬边）。',
     accentHex: '#FFC629',
   },
   y2k: {

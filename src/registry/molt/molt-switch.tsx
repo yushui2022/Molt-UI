@@ -110,7 +110,7 @@ export function MoltSwitch({
             : 'bg-[#F8ECCE] border-[#E5C67E] shadow-[inset_0_2px_5px_rgba(165,120,40,0.18)]'
         )}
       >
-        <span className="sr-only">{label || '切换捧腹大笑状态'}</span>
+        <span className="sr-only">{label || '切换灵魂震颤状态'}</span>
         <span
           className={cn(
             'relative inline-flex h-8 w-8 items-center justify-center rounded-full transition-transform duration-200 ease-out',
@@ -151,7 +151,7 @@ export function MoltSwitch({
         >
           {label}{' '}
           <span className="text-xs font-medium text-[#8C6D3F]">
-            ({checked ? '捧腹狂笑中' : '捧肚呆立'})
+            ({checked ? '瞳孔地震中' : '捧肚呆立'})
           </span>
         </span>
       )}

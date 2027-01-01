@@ -1343,7 +1343,7 @@ export function DocsExplorer({
                 options={[
                   { value: 'throat-1', label: '从嗓子眼掏出的第一颗胶囊', sub: '底部挖煤双手正托着脱臼下巴' },
                   { value: 'throat-2', label: '星野 AI 翻车野生原味基因', sub: '纯秃头零背刺' },
-                  { value: 'throat-3', label: '仰头鹅叫精神攻击波' },
+                  { value: 'throat-3', label: '死鱼眼瞳孔地震脑电波' },
                 ]}
               />
             </StudioStage>

@@ -555,7 +555,7 @@ export function NaiwaSplitLegsSwitch({
       <div>
         <div className="text-xs font-black text-[#4A3510]">{label}</div>
         <div className="text-[11px] font-bold text-[#8C6D3F] mt-0.5">
-          {checked ? 'ON · 180° 一字马狂笑撑满！' : 'OFF · 背对亮 × 屁股装死中'}
+          {checked ? 'ON · 180° 死鱼眼一字马劈叉撑满！' : 'OFF · 背对亮 × 屁股装死中'}
         </div>
       </div>
     </button>
