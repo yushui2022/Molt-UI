@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { type MoltSkin, useMoltSkin } from './theme';
-import { NaiwaBellyBoxFrame } from './naiwa-frames';
+import { NaiwaBellyBoxFrame, NaiwaBodyButtonFrame } from './naiwa-frames';
 
 export interface MoltCardProps extends React.HTMLAttributes<HTMLDivElement> {
   skin?: MoltSkin;
@@ -95,8 +95,7 @@ export function MoltCard({
           <div
             className="p-5 relative"
             style={{
-              backgroundImage:
-                'radial-gradient(rgba(0, 240, 255, 0.10) 1px, transparent 1px)',
+              backgroundImage: 'radial-gradient(rgba(0, 240, 255, 0.10) 1px, transparent 1px)',
               backgroundSize: '16px 16px',
             }}
           >
@@ -117,29 +116,29 @@ export function MoltCard({
     );
   }
 
-  // Authentic 3D Naiwa Belly Box Frame Card (3D Head + Overhanging Toasted Paws on top, Thick Golden Clay Body Wall, Cream Belly Interior, 3D Feet below!)
+  // 100% True 3D Swallowed-Torso Naiwa Body Card (Molded 3D Head & Shoulders + 3D Clay Rib Walls + Matte Belly Hide + 3D Coal Feet!)
   return (
     <div className={cn('w-full', className)} {...props}>
       <NaiwaBellyBoxFrame
         showHead={peekingMascot !== 'none'}
         showFeet={showFeet}
-        headSize="md"
-        headAlign="right"
-        bellyClassName="p-5 sm:p-6"
+        bellyClassName="px-3 sm:px-4 py-2"
       >
         {(title || headerRight) && (
-          <div className="flex items-start justify-between gap-3 mb-4">
+          <div className="flex items-start justify-between gap-3 mb-3.5">
             <div>
               {title && (
-                <h3
-                  style={{ fontFamily: "'Fredoka', 'PingFang SC', system-ui, sans-serif" }}
-                  className="text-base sm:text-lg font-black text-[#4A3510] flex items-center gap-2"
-                >
-                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-gradient-to-b from-[#7CD4A6] to-[#3B9B6C] shadow-[0_0_0_3px_rgba(91,185,140,0.2)]" />
-                  {title}
+                <h3 className="text-base sm:text-lg font-black text-[#3D290C] flex items-center gap-2">
+                  <img
+                    src="/assets/ui-knob-head.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="w-5 h-5 object-contain shrink-0 drop-shadow-sm"
+                  />
+                  <span>{title}</span>
                 </h3>
               )}
-              {subtitle && <p className="text-xs font-bold text-[#8C6D3F] mt-0.5">{subtitle}</p>}
+              {subtitle && <p className="text-xs font-bold text-[#7A5C32] mt-0.5">{subtitle}</p>}
             </div>
             {headerRight}
           </div>
@@ -148,11 +147,11 @@ export function MoltCard({
         {children}
 
         {statusText && (
-          <div className="mt-4 pt-3 border-t border-[#F2E2BE] flex items-center justify-between text-xs font-bold text-[#8C6D3F]">
+          <div className="mt-4 pt-3 border-t border-[#DFC99B] flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#7A5C32]">
             <span>{statusText}</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#FFF2C2] text-[#6E4B0E] border border-[#F5D782] text-[11px]">
-              duang~duang 3D 肚肚框
-            </span>
+            <NaiwaBodyButtonFrame variant="secondary" size="xs">
+              3D 吞屏肉身躯干
+            </NaiwaBodyButtonFrame>
           </div>
         )}
       </NaiwaBellyBoxFrame>

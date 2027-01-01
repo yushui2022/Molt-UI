@@ -2,7 +2,8 @@ import React from 'react';
 import { cn } from '@/lib/utils';
 import { type MoltSkin, useMoltSkin } from './theme';
 import { MoltEyes } from './molt-eyes';
-import { Naiwa3DToken } from './molt-naiwa-primitives';
+import { playMoltSfx } from './sfx';
+import { NaiwaBodyButtonFrame } from './naiwa-frames';
 
 export interface MoltButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   skin?: MoltSkin;
@@ -17,6 +18,7 @@ export function MoltButton({
   size = 'md',
   withEyes = false,
   className,
+  onClick,
   children,
   ...props
 }: MoltButtonProps) {
@@ -38,8 +40,9 @@ export function MoltButton({
 
     return (
       <button
+        onClick={onClick}
         className={cn(
-          'inline-flex items-center justify-center rounded-lg font-medium transition-all active:scale-[0.99] disabled:opacity-50',
+          'inline-flex items-center justify-center rounded-lg font-medium transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer',
           sizeStyles,
           slopVariants,
           className
@@ -78,9 +81,10 @@ export function MoltButton({
 
     return (
       <button
+        onClick={onClick}
         style={{ fontFamily: "'Orbitron', 'JetBrains Mono', sans-serif" }}
         className={cn(
-          'relative inline-flex items-center justify-center overflow-hidden select-none transition-all duration-150 disabled:opacity-50',
+          'relative inline-flex items-center justify-center overflow-hidden select-none transition-all duration-150 disabled:opacity-50 cursor-pointer',
           sizeStyles,
           y2kVariants,
           className
@@ -99,52 +103,25 @@ export function MoltButton({
     );
   }
 
-  // Authentic Naiwa 3D Duang-Duang Soft Clay Pill Button (ZERO harsh black borders!)
-  const naiwaVariants = {
-    // Egg-yolk golden 3D plush gradient + warm amber 3D cushion shadow + caramel brown text
-    primary:
-      'text-[#4A3208] bg-gradient-to-b from-[#FFE57F] via-[#FFC928] to-[#FFA800] ' +
-      'border border-[#FFD966]/90 ' +
-      'shadow-[0_4px_0_0_#E08900,0_10px_20px_-4px_rgba(245,158,11,0.38),inset_0_2px_2px_rgba(255,255,255,0.85)] ' +
-      'hover:brightness-[1.03] hover:-translate-y-[1.5px] hover:shadow-[0_5.5px_0_0_#E08900,0_14px_24px_-4px_rgba(245,158,11,0.45),inset_0_2px_2px_rgba(255,255,255,0.9)] ' +
-      'active:translate-y-[3px] active:scale-x-[1.04] active:scale-y-[0.94] active:shadow-[0_1px_0_0_#E08900,inset_0_2px_4px_rgba(180,100,0,0.2)]',
-    // Milky Cream Belly button (#FFF8E7)
-    secondary:
-      'text-[#5C4018] bg-gradient-to-b from-[#FFFFFF] via-[#FFF9EB] to-[#F7E8C8] ' +
-      'border border-[#EAD3A3] ' +
-      'shadow-[0_4px_0_0_#DEC089,0_8px_16px_-4px_rgba(180,135,60,0.18),inset_0_2px_1px_#FFFFFF] ' +
-      'hover:bg-[#FFFDF7] hover:-translate-y-[1px] ' +
-      'active:translate-y-[3px] active:scale-x-[1.03] active:scale-y-[0.95] active:shadow-[0_1px_0_0_#DEC089]',
-    // Sage-Jade Emerald Eye accent (#5BB98C -> #39966B)
-    accent:
-      'text-white bg-gradient-to-b from-[#7CD4A6] via-[#4FB383] to-[#348F64] ' +
-      'border border-[#9AE6BE]/70 ' +
-      'shadow-[0_4px_0_0_#256E4B,0_10px_18px_-4px_rgba(52,143,100,0.35),inset_0_2px_2px_rgba(255,255,255,0.55)] ' +
-      'hover:brightness-105 hover:-translate-y-[1px] ' +
-      'active:translate-y-[3px] active:scale-x-[1.03] active:scale-y-[0.95] active:shadow-[0_1px_0_0_#256E4B]',
-    // Rosy Blush Coral (Naiwa cheek blush!)
-    danger:
-      'text-white bg-gradient-to-b from-[#FF9E9E] via-[#FF6E6E] to-[#E54848] ' +
-      'border border-[#FFBDBD]/70 ' +
-      'shadow-[0_4px_0_0_#BA2F2F,0_10px_18px_-4px_rgba(229,72,72,0.32),inset_0_2px_2px_rgba(255,255,255,0.55)] ' +
-      'hover:brightness-105 active:translate-y-[3px] active:shadow-[0_1px_0_0_#BA2F2F]',
-  }[variant];
-
+  // 100% Pure 3D Body-Built Naiwa Button (ZERO CSS jelly rounded-full pills!)
+  // Every button IS a real 3-slice 3D clay Naiwa body (head+paw -> belly -> x-butt+feet, or twin coal paws stretching belly hide)
   return (
     <button
-      style={{ fontFamily: "'Fredoka', 'PingFang SC', system-ui, sans-serif" }}
+      type="button"
+      onClick={(e) => {
+        playMoltSfx('duang', skin);
+        onClick?.(e);
+      }}
       className={cn(
-        'relative inline-flex items-center justify-center select-none font-bold rounded-full',
-        'transition-all duration-150 ease-out disabled:opacity-50 cursor-pointer',
-        sizeStyles,
-        naiwaVariants,
+        'group relative inline-flex items-center justify-center bg-transparent border-0 p-0 select-none cursor-pointer focus:outline-none',
+        'transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-y-1 active:scale-x-[1.04] active:scale-y-[0.92] disabled:opacity-45',
         className
       )}
       {...props}
     >
-      {withEyes && <Naiwa3DToken size="sm" mood="laugh" className="-ml-1" />}
-      <span className="pointer-events-none absolute inset-x-3 top-[2px] h-[32%] rounded-full bg-gradient-to-b from-white/55 to-transparent" />
-      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
+      <NaiwaBodyButtonFrame variant={variant} size={size}>
+        {children}
+      </NaiwaBodyButtonFrame>
     </button>
   );
 }

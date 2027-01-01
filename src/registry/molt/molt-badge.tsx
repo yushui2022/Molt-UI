@@ -1,6 +1,7 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
 import { type MoltSkin, useMoltSkin } from './theme';
+import { NaiwaBodyButtonFrame } from './naiwa-frames';
 
 export interface MoltBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   skin?: MoltSkin;
@@ -62,24 +63,18 @@ export function MoltBadge({
     );
   }
 
-  // Authentic Naiwa Soft Creamy Capsule Pill Badge
-  const naiwaTone = {
-    default: 'bg-gradient-to-b from-[#FFF3C4] to-[#FFE48F] text-[#69460A] border-[#F2CE68]',
-    hot: 'bg-gradient-to-b from-[#FFE8E2] to-[#FFD2C7] text-[#8C2D19] border-[#F5B4A6]',
-    mint: 'bg-gradient-to-b from-[#E5F7ED] to-[#CBEEDB] text-[#1F6642] border-[#9FDAB9]',
+  // 100% Pure 3D Miniature Naiwa Body Tadpole Badge (ZERO CSS pastel jelly pills!)
+  const bodyVariant = {
+    default: 'primary' as const,
+    hot: 'danger' as const,
+    mint: 'accent' as const,
   }[tone];
 
   return (
-    <span
-      style={{ fontFamily: "'Fredoka', 'PingFang SC', system-ui, sans-serif" }}
-      className={cn(
-        'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border shadow-[0_2px_6px_rgba(180,130,30,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] select-none',
-        naiwaTone,
-        className
-      )}
-      {...props}
-    >
-      {children}
+    <span className={cn('inline-flex items-center select-none', className)} {...props}>
+      <NaiwaBodyButtonFrame variant={bodyVariant} size="xs">
+        {children}
+      </NaiwaBodyButtonFrame>
     </span>
   );
 }
